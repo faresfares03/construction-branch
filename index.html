@@ -11,7 +11,7 @@
         content="منصة عرض أعمال ومشاريع فرع الإنشاءات - قيادة الأمن الداخلي بمحافظة حلب">
 
     <title>عرض أعمال ومشاريع فرع الإنشاءات</title>
-
+    <link rel="icon" type="image/png" href="assets/logo-vertical.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -69,7 +69,80 @@
 
 <body class="bg-sy-ivory text-sy-deep font-arabic">
 
-<div id="app">
+<!-- LOGIN SCREEN -->
+<div id="loginScreen"
+     class="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center bg-[#002623] px-4">
+
+    <div class="w-full max-w-md rounded-3xl border border-[#B9A779]/30 bg-white p-8 shadow-2xl">
+
+        <div class="mb-7 text-center">
+            <div class="mx-auto mb-5 flex max-w-[230px] items-center justify-center rounded-2xl bg-white p-3">
+                <img src="assets/logo-vertical.png"
+                     alt="الشعار الرسمي لإدارة الإنشاءات"
+                     class="h-auto max-h-40 w-full object-contain">
+            </div>
+
+            <h1 class="text-xl font-extrabold text-[#002623]">
+                فرع الإنشاءات
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-500">
+                قيادة الأمن الداخلي بمحافظة حلب
+            </p>
+
+            <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-[#B9A779]"></div>
+        </div>
+
+        <div class="mb-6 text-center">
+            <h2 class="text-lg font-bold text-[#002623]">
+                تسجيل الدخول
+            </h2>
+
+            <p class="mt-2 text-sm leading-7 text-slate-500">
+                يرجى إدخال كلمة المرور للوصول إلى لوحة متابعة أعمال الفرع.
+            </p>
+        </div>
+
+        <form id="loginForm">
+            <label for="passwordInput" class="mb-2 block text-sm font-bold text-slate-700">
+                كلمة المرور
+            </label>
+
+            <div class="relative">
+                <input
+                    id="passwordInput"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="أدخل كلمة المرور"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 pl-16 text-left outline-none transition focus:border-[#428177] focus:ring-2 focus:ring-[#428177]/20"
+                    required>
+
+                <button
+                    id="togglePassword"
+                    type="button"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-500">
+                    إظهار
+                </button>
+            </div>
+
+            <p id="loginError" class="mt-3 hidden text-sm font-bold text-red-600">
+                كلمة المرور غير صحيحة.
+            </p>
+
+            <button
+                type="submit"
+                class="mt-6 w-full rounded-xl bg-[#054239] py-4 font-bold text-white transition hover:bg-[#002623]">
+                دخول إلى النظام
+            </button>
+        </form>
+
+        <p class="mt-7 text-center text-xs text-slate-400">
+            نظام داخلي لمتابعة أعمال ومشاريع فرع الإنشاءات
+        </p>
+    </div>
+</div>
+
+<div id="app" class="hidden">
 
     <!-- Mobile Sidebar Overlay -->
     <div
@@ -84,22 +157,15 @@
         class="sidebar fixed right-0 top-0 z-50 flex h-screen w-[290px] flex-col border-l border-white/10 bg-sy-deep text-white transition-transform duration-300 lg:translate-x-0">
 
         <!-- Logo / Institution -->
-        <div class="flex items-center gap-3 border-b border-white/10 px-6 py-5">
-
-            <div class="logo-mark">
-                <span>إ</span>
+        <div class="border-b border-white/10 px-5 py-5">
+            <div class="rounded-xl bg-white px-3 py-2">
+                <img src="assets/logo-horizontal.png"
+                     alt="الشعار الرسمي لإدارة الإنشاءات"
+                     class="mx-auto h-auto w-full max-w-[230px] object-contain">
             </div>
-
-            <div>
-                <div class="text-sm font-bold text-sy-gold">
-                    الجمهورية العربية السورية
-                </div>
-
-                <div class="mt-1 text-xs text-white/60">
-                    قيادة الأمن الداخلي بمحافظة حلب
-                </div>
+            <div class="mt-3 text-center text-xs text-white/65">
+                قيادة الأمن الداخلي بمحافظة حلب
             </div>
-
         </div>
 
         <!-- Branch Information -->
@@ -175,13 +241,13 @@
                 قيد إعداد الدراسة
             </a>
 
-            <!-- <a
+            <a
                 href="#review"
                 class="nav-link"
                 data-section="review">
                 <span class="nav-icon">◈</span>
-                قيد التدقيق
-            </a> -->
+                المشاريع قيد التدقيق
+            </a>
 
             <a
                 href="#paused"
@@ -190,16 +256,7 @@
                 <span class="nav-icon">Ⅱ</span>
                 المشاريع المتوقفة
             </a>
-
-            <a
-                href="#maintenance"
-                class="nav-link"
-                data-section="maintenance">
-                <span class="nav-icon">⚙</span>
-                أعمال الصيانة
-            </a>
-
-            <a
+<a
                 href="#challenges"
                 class="nav-link"
                 data-section="challenges">
@@ -270,7 +327,13 @@
                         ☰
                     </button>
 
-                    <div>
+                    <img
+                        src="assets/logo-horizontal.png"
+                        alt="شعار إدارة الإنشاءات"
+                        class="h-10 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[190px]"
+                        loading="eager">
+
+                    <div class="border-r border-sy-deep/15 pr-3">
                         <div class="text-xs font-bold text-sy-sage">
                             عرض أعمال ومشاريع الفرع
                         </div>
@@ -339,8 +402,8 @@
                     <p class="mt-6 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
                         عرض تنفيذي يوضح واقع المشاريع،
                         نسب الإنجاز، الأعمال قيد الدراسة،
-                        المشاريع قيد التدقيق، أعمال الصيانة،
-                        المشاريع المتوقفة، التحديات والاحتياجات،
+                        المشاريع قيد التدقيق، المشاريع المتوقفة،
+                        الإنجازات النوعية، التحديات والاحتياجات،
                         وصولًا إلى التوصيات وخطة العمل القادمة.
                     </p>
 
@@ -407,13 +470,13 @@
 
                 <div>
                     <div class="eyebrow">01 · الملخص التنفيذي</div>
-                    <h2>الصورة العامة في أرقام</h2>
+                    <h2>الصورة التنفيذية لأعمال الفرع</h2>
                 </div>
 
-                <p>
-                    مؤشرات قابلة للتحديث تلقائيًا
-                    من بيانات المشاريع.
-                </p>
+                <!-- <p>
+                    عرض موحّد للمشاريع المنجزة والجارية وقيد الدراسة والتدقيق والمتوقفة،
+                    إلى جانب متابعة الإنجازات النوعية والاحتياجات والتوصيات.
+                </p> -->
 
             </div>
 
@@ -431,10 +494,10 @@
 
                         <div>
                             <div class="text-xs font-bold text-sy-sage">
-                                حالة محفظة المشاريع
+                                الحالة العامة للمشاريع والمتابعات
                             </div>
                             <h3 class="mt-1 text-xl font-extrabold">
-                                توزيع المشاريع حسب الحالة
+                                توزيع الأعمال حسب الحالة الحالية
                             </h3>
                         </div>
 
@@ -456,7 +519,7 @@
                     </div>
 
                     <h3 class="mt-1 text-xl font-extrabold">
-                        ملخص تنفيذي
+                        أبرز محاور عمل الفرع
                     </h3>
 
                     <ul id="executiveHighlights" class="mt-6 space-y-4"></ul>
@@ -601,15 +664,36 @@
         </section>
 
         <!-- PROJECTS UNDER REVIEW -->
-       
+        <section id="review" class="section-shell">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">06 · المشاريع قيد التدقيق</div>
+                    <h2>المشاريع المحالة للتدقيق والمتابعة</h2>
+                    <p class="mt-2 text-sm text-slate-500">
+                        متابعة المشاريع بحسب مرحلة التدقيق الداخلي أو التدقيق في الإدارة المركزية.
+                    </p>
+                </div>
+
+                <span id="reviewCount" class="count-badge">0 حالة</span>
+            </div>
+
+            <div id="reviewGrid" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                <div class="empty-state lg:col-span-3">
+                    جارٍ تحميل المشاريع قيد التدقيق...
+                </div>
+            </div>
+
+        </section>
+
         <!-- PAUSED PROJECTS -->
-        
+
 <!-- PAUSED PROJECTS -->
 <section id="paused" class="section-shell bg-white/45">
 
     <div class="section-heading">
         <div>
-            <div class="eyebrow">06 · المشاريع المتوقفة</div>
+            <div class="eyebrow">07 · المشاريع المتوقفة</div>
             <h2>المشاريع التي تحتاج إلى معالجة</h2>
             <p class="mt-2 text-sm text-slate-500">
                 متابعة أسباب التوقف والإجراءات المطلوبة لاستئناف التنفيذ.
@@ -646,93 +730,12 @@
     </div>
 
 </section>
-
-        <!-- MAINTENANCE -->
-        <section id="maintenance" class="section-shell">
-
-            <div class="section-heading">
-
-                <div>
-                    <div class="eyebrow">07 · أعمال الصيانة</div>
-                    <h2>أعمال الصيانة حسب القيمة</h2>
-                </div>
-
-                <span id="maintenanceCount" class="count-badge">
-                    0 عمل
-                </span>
-
-            </div>
-
-            <div class="grid gap-6 xl:grid-cols-2">
-
-                <!-- Maintenance List One -->
-                <div class="panel-card">
-
-                    <div class="mb-6 flex items-center justify-between">
-
-                        <div>
-                            <div class="text-xs font-bold text-sy-sage">
-                                الفئة الأولى
-                            </div>
-
-                            <h3 class="mt-1 text-xl font-extrabold">
-                                قائمة الصيانة الأولى
-                            </h3>
-
-                            <p class="mt-2 text-sm text-slate-500">
-                                تُعرض القيم التقديرية المسجلة لكل بند.
-                            </p>
-                        </div>
-
-                        <span id="maintenanceSmallCount" class="count-badge">
-                            0
-                        </span>
-
-                    </div>
-
-                    <div id="maintenanceSmallGrid" class="space-y-4"></div>
-
-                </div>
-
-                <!-- Maintenance List Two -->
-                <div class="panel-card">
-
-                    <div class="mb-6 flex items-center justify-between">
-
-                        <div>
-                            <div class="text-xs font-bold text-sy-earth">
-                                الفئة الثانية
-                            </div>
-
-                            <h3 class="mt-1 text-xl font-extrabold">
-                                قائمة الصيانة الثانية
-                            </h3>
-
-                            <p class="mt-2 text-sm text-slate-500">
-                                تُعرض القيم التقديرية المسجلة لكل بند.
-                            </p>
-                        </div>
-
-                        <span id="maintenanceMediumCount" class="count-badge">
-                            0
-                        </span>
-
-                    </div>
-
-                    <div id="maintenanceMediumGrid" class="space-y-4"></div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CHALLENGES -->
+<!-- CHALLENGES -->
         <section id="challenges" class="section-shell bg-white/45">
 
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">08 · التحديات</div>
+                    <div class="eyebrow">09 · التحديات</div>
                     <h2>المعوقات وأثرها</h2>
                 </div>
             </div>
@@ -749,7 +752,7 @@
 
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">09 · الاحتياجات</div>
+                    <div class="eyebrow">10 · الاحتياجات</div>
                     <h2>ما يحتاجه الفرع</h2>
                 </div>
             </div>
@@ -766,7 +769,7 @@
 
             <div class="section-heading light">
                 <div>
-                    <div class="eyebrow">10 · التوصيات</div>
+                    <div class="eyebrow">11 · التوصيات</div>
                     <h2>مقترحات قابلة للتنفيذ</h2>
                 </div>
             </div>
@@ -783,7 +786,7 @@
 
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">11 · خطة العمل القادمة</div>
+                    <div class="eyebrow">12 · خطة العمل القادمة</div>
                     <h2>من الوضع الحالي إلى التنفيذ</h2>
                 </div>
             </div>
@@ -802,7 +805,7 @@
                 </div>
 
                 <div class="mt-2 text-xs text-slate-500">
-                    منصة عرض تنفيذية — يتم تحديث البيانات من ملف data.js
+       منصة عرض تنفيذية لمتابعة المشاريع والأعمال والتحديات والتوصيات.
                 </div>
 
             </div>
@@ -826,11 +829,28 @@
 
 <!-- DATA -->
 <script src="js/data.js"></script>
+<script src="js/data/01-meta.js"></script>
+<script src="js/data/02-executive.js"></script>
+<script src="js/data/03-completed-and-study-projects.js"></script>
+<script src="js/data/04-execution-projects.js"></script>
+<script src="js/data/05-review-projects.js"></script>
+<script src="js/data/06-stopped-projects.js"></script>
+<script src="js/data/07-challenges.js"></script>
+<script src="js/data/08-needs.js"></script>
+<script src="js/data/09-recommendations.js"></script>
+<script src="js/data/10-roadmap.js"></script>
+<script src="js/data/99-legacy-maintenance.js"></script>
+<script src="js/data/12-upcoming-projects.js"></script>
+<script src="js/data/13-contracts.js"></script>
+<script src="js/data/11-finalize.js"></script>
 
 <!-- MAIN WEBSITE APPLICATION -->
 <script src="js/app.js"></script>
 
 <!-- BRANCH ACHIEVEMENTS -->
 <script src="js/achievements.js"></script>
+
+<!-- LOGIN / SESSION CONTROL -->
+<script src="js/login.js"></script>
 </body>
 </html>

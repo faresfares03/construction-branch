@@ -182,7 +182,7 @@
     <div class="presentation-shell">
         <header class="topbar">
             <div class="brand">
-                <span class="brand-mark">ف</span>
+                <span class="brand-mark brand-logo-wrap"><img src="assets/logo-horizontal.png" alt="شعار إدارة الإنشاءات"></span>
                 <div>
                     <strong id="topBranchName">فرع الإنشاءات</strong>
                     <small>العرض التنفيذي للأعمال والمشاريع</small>
@@ -202,6 +202,9 @@
             <section class="slide slide-cover active" data-title="الغلاف">
                 <div class="cover-pattern"></div>
                 <div class="cover-content">
+                    <div class="cover-logo-wrap">
+                        <img src="assets/logo-horizontal.png" alt="الشعار الرسمي لإدارة الإنشاءات">
+                    </div>
                     <span class="eyebrow">الجمهورية العربية السورية</span>
                     <span class="eyebrow" id="coverCommand">قيادة الأمن الداخلي بمحافظة حلب</span>
                     <div class="gold-line"></div>
@@ -308,44 +311,31 @@
                 </div>
                 <div id="pausedProjects" class="project-grid"></div>
             </section>
-
-            <section class="slide" data-title="أعمال الصيانة">
-                <div class="slide-heading">
-                    <div>
-                        <span class="eyebrow">06 / الأعمال الخدمية</span>
-                        <h2>أعمال الصيانة والتجهيز</h2>
-                        <p>الأعمال المصنفة بحسب الفئات المعتمدة في بيانات الفرع.</p>
-                    </div>
-                    <span class="section-number">06</span>
-                </div>
-                <div id="maintenanceKpis" class="kpi-grid maintenance-kpis"></div>
+<section class="slide" data-title="المشاريع قيد التدقيق">
+                <div class="slide-heading"><div><span class="eyebrow">06 / المشاريع قيد التدقيق</span><h2>المشاريع المحالة للتدقيق</h2><p>عرض الحالات التي وردت في التقرير مع تمييز الحالات التي لم تحدد جهة التدقيق.</p></div><span class="section-number">06</span></div>
                 <div class="content-grid two-columns">
-                    <article class="panel">
-                        <div class="panel-heading">
-                            <h3>أعمال ضمن فئة 1,000 دولار</h3>
-                            <span class="count-badge" id="maintenanceSmallCount">0</span>
-                        </div>
-                        <div id="maintenanceSmall" class="compact-list"></div>
-                    </article>
-                    <article class="panel">
-                        <div class="panel-heading">
-                            <h3>أعمال ضمن فئة 10,000 دولار</h3>
-                            <span class="count-badge" id="maintenanceLargeCount">0</span>
-                        </div>
-                        <div id="maintenanceLarge" class="compact-list"></div>
-                    </article>
+                    <article class="panel"><div class="panel-heading"><h3>الإدارة المركزية</h3></div><div id="centralReviewSlide" class="compact-list"></div></article>
+                    <article class="panel"><div class="panel-heading"><h3>جهة التدقيق غير محددة</h3></div><div id="unspecifiedReviewSlide" class="compact-list"></div></article>
                 </div>
-                <p class="footnote">الفئات المالية المعروضة هي تصنيفات للأعمال وليست تكاليف فعلية ما لم تكن القيمة موثقة في البيانات.</p>
             </section>
 
-            <section class="slide" data-title="التحديات">
+<section class="slide" data-title="المشاريع القادمة والمتوقعة">
+                <div class="slide-heading"><div><span class="eyebrow">07 / المشاريع القادمة</span><h2>المشاريع القادمة والمتوقعة</h2><p>متابعة الطلبات المستعجلة وجاهزية الموارد قبل المباشرة.</p></div><span class="section-number">07</span></div>
+                <div id="upcomingProjectsSlide" class="compact-list"></div>
+            </section>
+            <section class="slide" data-title="العقود والمناقصات">
+                <div class="slide-heading"><div><span class="eyebrow">08 / العقود والمناقصات</span><h2>العقود المبرمة خلال الشهر</h2><p>بيانات العقود وأرقامها والجهات المتعاقدة والقيم المالية.</p></div><span class="section-number">08</span></div>
+                <div id="contractsSlide" class="compact-list"></div>
+            </section>
+
+<section class="slide" data-title="التحديات">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">07 / التحديات</span>
+                        <span class="eyebrow">09 / التحديات</span>
                         <h2>التحديات والمعوقات</h2>
                         <p>أبرز العوامل التي قد تؤثر في سير العمل ومواعيد الإنجاز.</p>
                     </div>
-                    <span class="section-number">07</span>
+                    <span class="section-number">09</span>
                 </div>
                 <div id="challengesList" class="feature-list"></div>
             </section>
@@ -353,11 +343,11 @@
             <section class="slide" data-title="الاحتياجات">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">08 / متطلبات العمل</span>
+                        <span class="eyebrow">10 / متطلبات العمل</span>
                         <h2>الاحتياجات والأولويات</h2>
                         <p>المتطلبات المسجلة لدعم استمرارية التنفيذ ورفع كفاءة المتابعة.</p>
                     </div>
-                    <span class="section-number">08</span>
+                    <span class="section-number">10</span>
                 </div>
                 <div id="needsList" class="feature-list"></div>
             </section>
@@ -365,11 +355,11 @@
             <section class="slide" data-title="التوصيات">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">09 / الإجراءات المقترحة</span>
+                        <span class="eyebrow">11 / الإجراءات المقترحة</span>
                         <h2>التوصيات</h2>
                         <p>إجراءات مقترحة لتحسين الأداء وتسريع إنجاز الأعمال وفق الأصول المعتمدة.</p>
                     </div>
-                    <span class="section-number">09</span>
+                    <span class="section-number">11</span>
                 </div>
                 <div id="recommendationsList" class="recommendation-grid"></div>
             </section>
@@ -377,11 +367,11 @@
             <section class="slide" data-title="خطة العمل القادمة">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">10 / المتابعة المستقبلية</span>
+                        <span class="eyebrow">12 / المتابعة المستقبلية</span>
                         <h2>خطة العمل القادمة</h2>
                         <p>محاور المتابعة والخطوات التالية وفق البيانات المتاحة.</p>
                     </div>
-                    <span class="section-number">10</span>
+                    <span class="section-number">12</span>
                 </div>
                 <div id="roadmapList" class="roadmap"></div>
             </section>
@@ -413,6 +403,20 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="js/data.js"></script>
+    <script src="js/data/01-meta.js"></script>
+    <script src="js/data/02-executive.js"></script>
+    <script src="js/data/03-completed-and-study-projects.js"></script>
+    <script src="js/data/04-execution-projects.js"></script>
+    <script src="js/data/05-review-projects.js"></script>
+    <script src="js/data/06-stopped-projects.js"></script>
+    <script src="js/data/07-challenges.js"></script>
+    <script src="js/data/08-needs.js"></script>
+    <script src="js/data/09-recommendations.js"></script>
+    <script src="js/data/10-roadmap.js"></script>
+    <script src="js/data/99-legacy-maintenance.js"></script>
+    <script src="js/data/12-upcoming-projects.js"></script>
+<script src="js/data/13-contracts.js"></script>
+<script src="js/data/11-finalize.js"></script>
     <script src="js/presentation.js"></script>
 
     <script>

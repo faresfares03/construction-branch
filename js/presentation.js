@@ -1,4 +1,3 @@
-
 (() => {
     "use strict";
 
@@ -68,9 +67,24 @@
         return safeArray(DATA?.projects);
     }
 
-    // قائمة مستقلة للمشاريع المتوقفة.
-    function getStoppedProjects() {
-        return safeArray(DATA?.stoppedProjects);
+    // قائمة مستقلة للمشاريع المتوقفة مع منع التكرار (مطابق للموقع).
+    function getCombinedStoppedProjects() {
+        const projects = getProjects();
+        const stoppedProjects = safeArray(DATA?.stoppedProjects);
+
+        const legacyPaused = projects.filter((project) =>
+            isStatus(project, "paused")
+        );
+
+        const independentStopped = stoppedProjects.filter((stopped) =>
+            !legacyPaused.some((project) => project.name === stopped.name)
+        );
+
+        return {
+            legacyPaused,
+            independentStopped,
+            total: legacyPaused.length + independentStopped.length
+        };
     }
 
     function getItemTitle(item) {
@@ -149,21 +163,13 @@
         );
     }
 
-    function getMaintenance() {
-        const maintenance = DATA?.maintenance || {};
-
-        return {
-            small: safeArray(maintenance.under1000),
-            large: safeArray(maintenance.under10000)
-        };
-    }
-
     function getReview() {
         const review = DATA?.review || {};
 
         return {
             internal: safeArray(review.internal),
-            central: safeArray(review.central)
+            central: safeArray(review.central),
+            unspecified: safeArray(review.unspecified)
         };
     }
 
@@ -233,12 +239,12 @@
     }
 
     /* =====================================================
-       المؤشرات العامة
+       المؤشرات العامة (مطابقة للموقع)
        ===================================================== */
 
     function renderKpis() {
         const projects = getProjects();
-        const stoppedProjects = getStoppedProjects();
+        const stoppedData = getCombinedStoppedProjects();
 
         const completed = projects.filter(
             (project) => isStatus(project, "completed")
@@ -252,41 +258,43 @@
             (project) => isStatus(project, "study")
         ).length;
 
-        // تُحسب المشاريع المتوقفة من قائمتها المستقلة.
-        const paused = stoppedProjects.length;
+        const paused = stoppedData.total;
 
         const review = getReview();
-        const maintenance = getMaintenance();
-
         const totalReview =
-            review.internal.length + review.central.length;
-
-        const totalMaintenance =
-            maintenance.small.length + maintenance.large.length;
+            review.internal.length +
+            review.central.length +
+            review.unspecified.length;
 
         const cards = [
             {
-                label: "إجمالي المشاريع المسجلة",
-                value: projects.length,
-                note: "المشاريع المسجلة ضمن قائمة المشاريع الأساسية",
-                color: ""
-            },
-            {
-                label: "المشاريع المنجزة",
+                label: "الأعمال والمشاريع المنفذة",
                 value: completed,
-                note: "مشاريع مكتملة وفق البيانات",
+                note: "مشاريع وأعمال منجزة وفق البيانات",
                 color: ""
             },
             {
-                label: "قيد التنفيذ والدراسة",
-                value: ongoing + study,
-                note: `${ongoing} تنفيذ · ${study} دراسة`,
+                label: "المشاريع قيد الإنجاز",
+                value: ongoing,
+                note: "مشاريع قيد التنفيذ حالياً",
                 color: "gold"
             },
             {
-                label: "الدراسات قيد التدقيق",
+                label: "المشاريع قيد الدراسة",
+                value: study,
+                note: "مشاريع ودراسات مستقبلية",
+                color: ""
+            },
+            {
+                label: "المشاريع قيد التدقيق",
                 value: totalReview,
-                note: `${review.internal.length} داخلية · ${review.central.length} مركزية`,
+                note: `${review.internal.length} داخلي · ${review.central.length} مركزية · ${review.unspecified.length} غير محددة`,
+                color: "gold"
+            },
+            {
+                label: "المشاريع المتوقفة",
+                value: paused,
+                note: "مشاريع متوقفة أو متعثرة",
                 color: "red"
             }
         ];
@@ -309,52 +317,6 @@
             `).join("");
         }
 
-        const maintenanceCards = [
-            {
-                label: "إجمالي بنود الصيانة",
-                value: totalMaintenance,
-                note: "وفق القوائم المسجلة",
-                color: ""
-            },
-            {
-                label: "بنود قائمة الصيانة الأولى",
-                value: maintenance.small.length,
-                note: "عدد البنود في under1000",
-                color: "gold"
-            },
-            {
-                label: "بنود قائمة الصيانة الثانية",
-                value: maintenance.large.length,
-                note: "عدد البنود في under10000",
-                color: ""
-            },
-            {
-                label: "المشاريع المتوقفة",
-                value: paused,
-                note: "وفق قائمة المشاريع المتوقفة",
-                color: "red"
-            }
-        ];
-
-        const maintenanceKpis = $("maintenanceKpis");
-
-        if (maintenanceKpis) {
-            maintenanceKpis.innerHTML =
-                maintenanceCards.map((card) => `
-                    <div class="kpi-card ${card.color}">
-                        <span class="kpi-label">
-                            ${escapeHTML(card.label)}
-                        </span>
-                        <strong class="kpi-value">
-                            ${card.value}
-                        </strong>
-                        <span class="kpi-note">
-                            ${escapeHTML(card.note)}
-                        </span>
-                    </div>
-                `).join("");
-        }
-
         setText(
             "completedSummary",
             `عدد المشاريع المنجزة: ${completed}`
@@ -364,13 +326,12 @@
         setText("studyCount", study);
         setText("internalReviewCount", review.internal.length);
         setText("centralReviewCount", review.central.length);
-        setText("maintenanceSmallCount", maintenance.small.length);
-        setText("maintenanceLargeCount", maintenance.large.length);
 
         renderStatusChart({
             completed,
             ongoing,
             study,
+            review: totalReview,
             paused
         });
     }
@@ -378,18 +339,23 @@
     function renderStatusChart(counts) {
         const entries = [
             {
-                label: "منجزة",
+                label: "الأعمال المنفذة",
                 value: counts.completed,
                 color: "dark"
             },
             {
-                label: "قيد التنفيذ",
+                label: "قيد الإنجاز",
                 value: counts.ongoing,
-                color: ""
+                color: "gold"
             },
             {
                 label: "قيد الدراسة",
                 value: counts.study,
+                color: ""
+            },
+            {
+                label: "قيد التدقيق",
+                value: counts.review,
                 color: "gold"
             },
             {
@@ -641,7 +607,19 @@
     }
 
     function renderStoppedProjects() {
-        const projects = getStoppedProjects();
+        const { legacyPaused, independentStopped } = getCombinedStoppedProjects();
+
+        const temporary = legacyPaused.map((project) => ({
+            name: project.name,
+            location: project.location,
+            stopDate: project.assignmentDate || "غير محدد",
+            reason: project.challenge || "متوقف مؤقتاً وفق التقرير الشهري.",
+            actionsTaken: project.notes || "تُتابع معالجة سبب التوقف.",
+            followUpEntity: project.requestingEntity || "فرع الإنشاءات",
+            status: "stopped"
+        }));
+
+        const projects = [...temporary, ...independentStopped];
         const element = $("pausedProjects");
 
         if (!element) return;
@@ -650,9 +628,7 @@
             ? projects.map((project, index) =>
                 renderStoppedProjectCard(project, index)
             ).join("")
-            : showEmpty(
-                "لا توجد مشاريع متوقفة أو متعثرة مسجلة."
-            );
+            : showEmpty("لا توجد مشاريع متوقفة أو متعثرة مسجلة.");
     }
 
     /* =====================================================
@@ -751,7 +727,8 @@
 
         const internalCount = review.internal.length;
         const centralCount = review.central.length;
-        const total = internalCount + centralCount;
+        const unspecifiedCount = review.unspecified.length;
+        const total = internalCount + centralCount + unspecifiedCount;
 
         renderCompactList(
             "internalReviewList",
@@ -763,6 +740,18 @@
             "centralReviewList",
             review.central,
             "لا توجد دراسات مدرجة لدى الإدارة المركزية."
+        );
+
+        renderCompactList(
+            "centralReviewSlide",
+            review.central,
+            "لا توجد دراسات مدرجة لدى الإدارة المركزية."
+        );
+
+        renderCompactList(
+            "unspecifiedReviewSlide",
+            review.unspecified,
+            "لا توجد حالات غير محددة الجهة."
         );
 
         const donut = $("reviewDonut");
@@ -778,13 +767,15 @@
         }
 
         const internalAngle = (internalCount / total) * 360;
+        const centralEndAngle = internalAngle + (centralCount / total) * 360;
 
         donut.innerHTML = `
             <div
                 class="donut-chart"
                 style="background:conic-gradient(
                     var(--sage) 0deg ${internalAngle}deg,
-                    var(--gold) ${internalAngle}deg 360deg
+                    var(--gold) ${internalAngle}deg ${centralEndAngle}deg,
+                    #94a3b8 ${centralEndAngle}deg 360deg
                 )"
             >
                 <div class="donut-hole">
@@ -801,7 +792,7 @@
                     </span>
                     <strong>
                         ${internalCount}
-                        (${Math.round(internalCount / total * 100)}%)
+                        (${Math.round((internalCount / total) * 100)}%)
                     </strong>
                 </div>
 
@@ -812,9 +803,22 @@
                     </span>
                     <strong>
                         ${centralCount}
-                        (${Math.round(centralCount / total * 100)}%)
+                        (${Math.round((centralCount / total) * 100)}%)
                     </strong>
                 </div>
+
+                ${unspecifiedCount > 0 ? `
+                <div class="legend-item">
+                    <span class="legend-name">
+                        <span class="legend-swatch" style="background:#94a3b8"></span>
+                        غير محددة الجهة
+                    </span>
+                    <strong>
+                        ${unspecifiedCount}
+                        (${Math.round((unspecifiedCount / total) * 100)}%)
+                    </strong>
+                </div>
+                ` : ""}
             </div>
         `;
     }
@@ -931,6 +935,30 @@
             : showEmpty(
                 "لم تُدرج خطة عمل مستقبلية في البيانات الحالية."
             );
+    }
+
+    /* =====================================================
+       إزالة الشرائح غير المطلوبة من العرض التقديمي
+       ===================================================== */
+
+    function removeNonWebsiteSlides() {
+        const excludedIds = [
+            "maintenanceKpis",
+            "maintenanceSmall",
+            "maintenanceLarge",
+            "upcomingProjectsSlide",
+            "contractsSlide"
+        ];
+
+        excludedIds.forEach((id) => {
+            const el = $(id);
+            if (el) {
+                const slide = el.closest(".slide");
+                if (slide) {
+                    slide.remove();
+                }
+            }
+        });
     }
 
     /* =====================================================
@@ -1151,6 +1179,9 @@
             return;
         }
 
+        // حذف الشرائح غير المطلوبة (الصيانة، المشاريع القادمة، العقود) قبل بناء العرض.
+        removeNonWebsiteSlides();
+
         populateMetadata();
 
         const projects = getProjects();
@@ -1185,22 +1216,8 @@
 
         renderReview();
 
-        // عرض المشاريع المتوقفة من APP_DATA.stoppedProjects.
+        // عرض المشاريع المتوقفة والمشاريع المتوقفة مؤقتاً (دون تكرار).
         renderStoppedProjects();
-
-        const maintenance = getMaintenance();
-
-        renderCompactList(
-            "maintenanceSmall",
-            maintenance.small,
-            "لا توجد بنود في قائمة الصيانة الأولى."
-        );
-
-        renderCompactList(
-            "maintenanceLarge",
-            maintenance.large,
-            "لا توجد بنود في قائمة الصيانة الثانية."
-        );
 
         renderFeatureList(
             "challengesList",

@@ -45,6 +45,48 @@
 
 
     /* =========================================================
+       Auto Image Extension Fallback & Default Image
+       ========================================================= */
+
+    const DEFAULT_PROJECT_IMAGE = "assets/default-project.png";
+    const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"];
+
+    window.tryNextImageExt = function (img) {
+        const base = img.dataset.basePath;
+        if (!base) return;
+
+        const nextIndex = Number(img.dataset.extIndex || 0);
+
+        if (nextIndex < IMAGE_EXTENSIONS.length) {
+            const nextSrc = `${base}.${IMAGE_EXTENSIONS[nextIndex]}`;
+            img.dataset.extIndex = nextIndex + 1;
+            img.src = nextSrc;
+
+            // تحديث رابط الصورة في المعرض عند النقر عليها
+            const parentLink = img.closest("a.project-gallery-item");
+            if (parentLink) {
+                parentLink.href = nextSrc;
+            }
+        } else {
+            // إذا لم توجد الصورة بأي لاحقة، اعرض الصورة الافتراضية
+            img.onerror = null;
+            const galleryItem = img.closest(".project-gallery-item");
+            if (galleryItem) {
+                galleryItem.classList.add("image-missing");
+                img.remove();
+            } else {
+                img.src = DEFAULT_PROJECT_IMAGE;
+                img.classList.add("default-project-img");
+            }
+        }
+    };
+
+    function normalizeImageBase(path) {
+        return String(path || "").replace(/\.(jpg|jpeg|png|webp|gif|bmp)$/i, "");
+    }
+
+
+    /* =========================================================
        Utilities
        ========================================================= */
 
@@ -104,6 +146,9 @@
 
             central: Array.isArray(review.central)
                 ? review.central
+                : [],
+            unspecified: Array.isArray(review.unspecified)
+                ? review.unspecified
                 : []
         };
     }
@@ -131,7 +176,8 @@
 
         return [
             ...groups.internal,
-            ...groups.central
+            ...groups.central,
+            ...groups.unspecified
         ];
     }
 
@@ -223,9 +269,6 @@
     /* =========================================================
        Statistics
        ========================================================= */
-/* =========================================================
-       Statistics
-       ========================================================= */
 
     function renderStats() {
 
@@ -234,7 +277,7 @@
                 ? APP_DATA.projects.length
                 : 0;
 
-        const totalMaintenance = getTotalMaintenanceCount();
+        const totalMaintenance = 0;
 
         // حساب عدد المشاريع المتوقفة من كلتا المصفوفتين (الأساسية والمستقلة)
         const projects = Array.isArray(APP_DATA.projects) ? APP_DATA.projects : [];
@@ -249,10 +292,10 @@
         const totalPaused = legacyPaused.length + independentStopped.length;
 
         // تحديث المجموع الكلي (مشاريع + صيانة + مشاريع متوقفة مستقلة) لضبط النسب المئوية
-        const totalAll = totalProjects + totalMaintenance + independentStopped.length;
+        const totalAll = totalProjects + independentStopped.length + getTotalReviewCount();
 
         // إجمالي الأعمال المنفذة
-        const totalCompleted = countByStatus("completed") + totalMaintenance;
+        const totalCompleted = countByStatus("completed");
 
         const statsGrid = $("#statsGrid");
 
@@ -275,7 +318,12 @@
                     icon: "⌕"
                 },
                 {
-                    value: totalPaused, // استخدام المتغير الجديد للمشاريع المتوقفة
+                    value: getTotalReviewCount(),
+                    label: "المشاريع قيد التدقيق",
+                    icon: "⌕"
+                },
+                {
+                    value: totalPaused,
                     label: "المشاريع المتوقفة",
                     icon: "Ⅱ"
                 }
@@ -305,32 +353,43 @@
 
         const statusBars = $("#statusBars");
 
-        if (statusBars) {
+      if (statusBars) {
 
             const bars = [
                 {
                     label: "الأعمال المنفذة",
                     value: totalCompleted,
-                    color: ""
+                    color: "",
+                    hex: "#0f5c4d"
                 },
                 {
                     label: "قيد الإنجاز",
                     value: countByStatus("ongoing"),
-                    color: "gold"
+                    color: "gold",
+                    hex: "#b48a4e"
                 },
                 {
                     label: "قيد الدراسة",
                     value: countByStatus("study"),
-                    color: ""
+                    color: "",
+                    hex: "#2a7b66"
+                },
+                {
+                    label: "قيد التدقيق",
+                    value: getTotalReviewCount(),
+                    color: "gold",
+                    hex: "#d4af6a"
                 },
                 {
                     label: "متوقفة",
-                    value: totalPaused, // استخدام المتغير الجديد للمشاريع المتوقفة
-                    color: "red"
+                    value: totalPaused,
+                    color: "red",
+                    hex: "#991b1b"
                 }
             ];
 
-            statusBars.innerHTML = bars.map(item => {
+            // 1. الأشرطة الحالية كما هي بدون أي تغيير
+            const barsHTML = bars.map(item => {
 
                 const percent = totalAll
                     ? Math.round((item.value / totalAll) * 100)
@@ -366,8 +425,84 @@
                 `;
 
             }).join("");
-        }
 
+            // 2. المخطط الدائري بالأسفل فقط
+            let currentDeg = 0;
+            const gradientStops = bars.map(item => {
+                const deg = totalAll ? (item.value / totalAll) * 360 : 0;
+                const start = currentDeg;
+                currentDeg += deg;
+                return `${item.hex} ${start}deg ${currentDeg}deg`;
+            }).join(", ");
+
+            const chartHTML = `
+                <div style="
+                    margin-top: 28px;
+                    padding-top: 24px;
+                    border-top: 1px solid #e2e8f0;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 32px;
+                ">
+                    <div style="
+                        width: 175px;
+                        height: 175px;
+                        border-radius: 50%;
+                        background: conic-gradient(${gradientStops || '#e2e8f0 0deg 360deg'});
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                    ">
+                        <div style="
+                            width: 120px;
+                            height: 120px;
+                            border-radius: 50%;
+                            background: #ffffff;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                        ">
+                            <span style="font-size: 28px; font-weight: 800; color: #002623; line-height: 1.1;">
+                                ${totalAll}
+                            </span>
+                            <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-top: 4px;">
+                                إجمالي الأعمال
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(130px, 1fr));
+                        gap: 10px 20px;
+                    ">
+                        ${bars.map(item => {
+                            const percent = totalAll ? Math.round((item.value / totalAll) * 100) : 0;
+                            return `
+                                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                                    <span style="
+                                        width: 10px;
+                                        height: 10px;
+                                        border-radius: 50%;
+                                        background: ${item.hex};
+                                        flex-shrink: 0;
+                                    "></span>
+                                    <span style="color: #334155; font-weight: 600;">${item.label}</span>
+                                    <strong style="color: #002623; margin-right: auto;">${percent}%</strong>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+
+            statusBars.innerHTML = barsHTML + chartHTML;
+        }
 
         /* Executive Highlights */
 
@@ -395,20 +530,25 @@
             `).join("");
         }
     }
+
     /* =========================================================
        Project Image
        ========================================================= */
 
     function projectImage(project) {
-
-        if (
-            project.images &&
-            project.images.length > 0
-        ) {
+        if (project.images && project.images.length > 0) {
+            const rawPath = project.images[0];
+            const basePath = normalizeImageBase(rawPath);
+            const hasExt = /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(rawPath);
+            const initialSrc = hasExt ? rawPath : `${basePath}.${IMAGE_EXTENSIONS[0]}`;
+            const startIndex = hasExt ? 0 : 1;
 
             return `
                 <img
-                    src="${escapeHTML(project.images[0])}"
+                    src="${escapeHTML(initialSrc)}"
+                    data-base-path="${escapeHTML(basePath)}"
+                    data-ext-index="${startIndex}"
+                    onerror="window.tryNextImageExt(this)"
                     alt="${escapeHTML(getItemName(project))}"
                     loading="lazy"
                 >
@@ -416,21 +556,12 @@
         }
 
         return `
-            <div class="project-placeholder">
-
-                <div class="text-center">
-
-                    <div class="mb-2 text-3xl opacity-50">
-                        ▧
-                    </div>
-
-                    <div>
-                        تُضاف صور المشروع هنا
-                    </div>
-
-                </div>
-
-            </div>
+            <img
+                src="${DEFAULT_PROJECT_IMAGE}"
+                alt="فرع الإنشاءات - قيادة الأمن الداخلي"
+                class="default-project-img"
+                loading="lazy"
+            >
         `;
     }
 
@@ -477,6 +608,7 @@
                     </div>
 
 
+                    ${project.progress !== undefined && project.progress !== null ? `
                     <div class="mt-5">
 
                         <div class="mb-2 flex items-center justify-between text-xs font-bold">
@@ -511,18 +643,18 @@
                         </div>
 
                     </div>
+                    ` : ""}
 
 
                     <div class="project-meta">
 
                         <span>
-                            البدء:
-                            ${formatDate(project.startDate)}
+                            التكليف:
+                            ${escapeHTML(project.assignmentDate || formatDate(project.startDate))}
                         </span>
 
                         <span>
-                            المستهدف:
-                            ${formatDate(project.expectedEnd)}
+                            ${escapeHTML(project.projectType || (project.requestingEntity ? "الجهة: " + project.requestingEntity : ""))}
                         </span>
 
                     </div>
@@ -778,7 +910,6 @@ function stoppedProjectCard(item) {
                                     <tr>
                                         <th>المشروع</th>
                                         <th>الموقع</th>
-                                        <th>مرحلة الدراسة</th>
                                         <th>نسبة الإنجاز</th>
                                         <th>الحالة</th>
                                     </tr>
@@ -801,12 +932,6 @@ function stoppedProjectCard(item) {
                                             <td>
                                                 ${escapeHTML(
                                                     project.location || "—"
-                                                )}
-                                            </td>
-
-                                            <td>
-                                                ${escapeHTML(
-                                                    project.stage || "—"
                                                 )}
                                             </td>
 
@@ -1078,7 +1203,8 @@ function renderStoppedProjects() {
         const all =
             [
                 ...groups.internal,
-                ...groups.central
+                ...groups.central,
+                ...groups.unspecified
             ];
 
         const total =
@@ -1204,6 +1330,16 @@ function renderStoppedProjects() {
             `;
         }
 
+
+        if (groups.unspecified.length) {
+            html += `
+                <div class="lg:col-span-3 mt-6">
+                    <h3 class="text-lg font-extrabold text-sy-deep">قيد التدقيق – الداخلي</h3>
+                    <p class="mt-1 mb-4 text-sm text-slate-500">${groups.unspecified.length} مشاريع</p>
+                </div>
+                ${groups.unspecified.map(item => reviewCard(item, "unspecified")).join("")}
+            `;
+        }
 
         container.innerHTML = html;
     }
@@ -1483,278 +1619,136 @@ function renderStoppedProjects() {
         const remainingWork =
             project.remainingWork || [];
 
+        // معرض صور المشروع: ثلاث خانات ثابتة، وتُدار مسارات الصور من ملف بيانات المشروع.
+        const projectImages = Array.isArray(project.images)
+            ? project.images.slice(0, 3)
+            : [];
+
+        const imagesGallery = `
+            <section class="project-gallery-section">
+                <div class="project-gallery-heading">
+                    <div>
+                        <h3>الصور التوثيقية للمشروع</h3>
+                        <p>يمكن إضافة ثلاث صور كحد أقصى لكل مشروع.</p>
+                    </div>
+                    <span class="project-gallery-count">${projectImages.filter(Boolean).length} / 3 صور</span>
+                </div>
+
+                <div class="project-gallery-grid">
+                    ${[0, 1, 2].map(index => {
+                        const imagePath = projectImages[index];
+                        if (imagePath) {
+                            const basePath = normalizeImageBase(imagePath);
+                            const hasExt = /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(imagePath);
+                            const initialSrc = hasExt ? imagePath : `${basePath}.${IMAGE_EXTENSIONS[0]}`;
+                            const startIndex = hasExt ? 0 : 1;
+
+                            return `
+                                <a class="project-gallery-item" href="${escapeHTML(initialSrc)}" target="_blank" rel="noopener">
+                                    <img
+                                        src="${escapeHTML(initialSrc)}"
+                                        data-base-path="${escapeHTML(basePath)}"
+                                        data-ext-index="${startIndex}"
+                                        alt="${escapeHTML(getItemName(project))} - الصورة ${index + 1}"
+                                        loading="lazy"
+                                        onerror="window.tryNextImageExt(this)"
+                                    >
+                                    <span>الصورة ${index + 1}</span>
+                                </a>
+                            `;
+                        }
+                        return `
+                            <div class="project-gallery-item project-gallery-placeholder">
+                                <span class="project-gallery-plus">+</span>
+                                <strong>الصورة ${index + 1}</strong>
+                                <small>أضف مسار الصورة في ملف بيانات المشروع</small>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </section>
+        `;
+
+        const progress = Math.max(0, Math.min(100, Number(project.progress) || 0));
+        const detailCard = (label, value, icon) => `
+            <div class="project-detail-stat">
+                <span class="project-detail-stat-icon">${icon}</span>
+                <div><small>${label}</small><strong>${escapeHTML(value || "—")}</strong></div>
+            </div>`;
+        const workList = (title, items, tone) => items.length ? `
+            <section class="project-detail-section">
+                <h3><span class="project-section-mark ${tone}"></span>${title}</h3>
+                <ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+            </section>` : "";
 
         content.innerHTML = `
+            <article class="project-detail-shell" dir="rtl">
+                <header class="project-detail-header">
+                    <div class="project-detail-header-top">
+                        <div class="project-detail-brand">
+                            <span class="project-detail-brand-mark">ف</span>
+                            <span>فرع الإنشاءات <small>قيادة الأمن الداخلي بمحافظة حلب</small></span>
+                        </div>
+                        <button type="button" class="project-detail-close" data-close-modal aria-label="إغلاق التفاصيل">×</button>
+                    </div>
+                    <div class="project-detail-title-row">
+                        <div>
+                            <div class="project-detail-eyebrow">بطاقة معلومات المشروع ${project.id ? `· رقم ${escapeHTML(project.id)}` : ""}</div>
+                            <h2>${escapeHTML(getItemName(project))}</h2>
+                            <p>${escapeHTML(project.description || "لا يوجد وصف إضافي لهذا المشروع.")}</p>
+                        </div>
+                        <span class="project-detail-status">${escapeHTML(project.statusLabel || "غير محدد")}</span>
+                    </div>
+                    <div class="project-progress-wrap">
+                        <div class="project-progress-label"><span>نسبة الإنجاز</span><strong>${project.progress !== undefined ? `${progress}%` : "غير محددة"}</strong></div>
+                        ${project.progress !== undefined ? `<div class="project-progress-track"><span style="width:${progress}%"></span></div>` : ""}
+                    </div>
+                </header>
 
-            <div class="space-y-6">
+                <div class="project-detail-body">
+                    ${imagesGallery}
 
-                <div>
+                    <section class="project-detail-overview">
+                        <div class="project-detail-section-heading"><span></span><h3>البيانات الأساسية</h3></div>
+                        <div class="project-detail-stats">
+                            ${detailCard("موقع المشروع", project.location, "⌖")}
+                            ${detailCard("الحالة الحالية", project.statusLabel, "◷")}
+                            ${detailCard("نسبة الإنجاز", project.progress !== undefined ? `${progress}%` : "غير محددة", "٪")}
+                            ${detailCard("الجهة الطالبة", project.requestingEntity, "▣")}
+                            ${detailCard("نوع المشروع", project.projectType, "⌂")}
+                            ${detailCard("تاريخ التكليف", project.assignmentDate, "◷")}
+                            ${project.plannedProgress !== undefined ? detailCard("النسبة المخططة", `${project.plannedProgress}%`, "↗") : ""}
+                            ${project.deviation !== undefined ? detailCard("الانحراف", `${project.deviation}%`, "±") : ""}
+                            ${project.finalCost ? detailCard("التكلفة النهائية", project.finalCost, "$ ") : ""}
+                        </div>
+                    </section>
 
-                    <div class="mb-3">
-
-                        <span class="status-chip">
-                            ${escapeHTML(
-                                project.statusLabel ||
-                                "—"
-                            )}
-                        </span>
-
+                    <div class="project-detail-columns">
+                        ${workList("الأعمال المنفذة", completedWork, "done")}
+                        ${workList("الأعمال المتبقية", remainingWork, "pending")}
                     </div>
 
-                    <h2 class="
-                        text-2xl
-                        font-extrabold
-                        text-white
-                    ">
-                        ${escapeHTML(getItemName(project))}
-                    </h2>
-
-                    <p class="
-                        mt-2
-                        text-sm
-                        leading-7
-                        text-white/60
-                    ">
-                        ${escapeHTML(
-                            project.description || ""
-                        )}
-                    </p>
-
+                    ${project.challenge ? `
+                        <section class="project-detail-note project-detail-challenge">
+                            <div class="project-detail-note-icon">!</div>
+                            <div><h3>المعوقات والتحديات</h3><p>${escapeHTML(project.challenge)}</p></div>
+                        </section>` : ""}
+                    ${project.need ? `
+                        <section class="project-detail-note project-detail-need">
+                            <div class="project-detail-note-icon">＋</div>
+                            <div><h3>الاحتياجات</h3><p>${escapeHTML(project.need)}</p></div>
+                        </section>` : ""}
                 </div>
-
-
-                <div class="
-                    grid
-                    gap-3
-                    sm:grid-cols-2
-                ">
-
-                    <div class="
-                        rounded-2xl
-                        border
-                        border-white/10
-                        bg-white/5
-                        p-4
-                    ">
-
-                        <div class="
-                            text-xs
-                            text-white/40
-                        ">
-                            الموقع
-                        </div>
-
-                        <div class="
-                            mt-2
-                            font-bold
-                            text-white
-                        ">
-                            ${escapeHTML(
-                                project.location || "—"
-                            )}
-                        </div>
-
-                    </div>
-
-
-                    <div class="
-                        rounded-2xl
-                        border
-                        border-white/10
-                        bg-white/5
-                        p-4
-                    ">
-
-                        <div class="
-                            text-xs
-                            text-white/40
-                        ">
-                            نسبة الإنجاز
-                        </div>
-
-                        <div class="
-                            mt-2
-                            font-bold
-                            text-white
-                        ">
-                            ${Number(project.progress) || 0}%
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                ${
-                    completedWork.length
-                        ? `
-                            <div>
-
-                                <h3 class="
-                                    mb-3
-                                    font-bold
-                                    text-sy-gold
-                                ">
-                                    الأعمال المنفذة
-                                </h3>
-
-                                <ul class="
-                                    space-y-2
-                                    text-sm
-                                    leading-7
-                                    text-white/70
-                                ">
-
-                                    ${completedWork.map(item => `
-                                        <li class="flex gap-3">
-
-                                            <span class="
-                                                mt-3
-                                                h-1.5
-                                                w-1.5
-                                                shrink-0
-                                                rounded-full
-                                                bg-sy-gold
-                                            "></span>
-
-                                            <span>
-                                                ${escapeHTML(item)}
-                                            </span>
-
-                                        </li>
-                                    `).join("")}
-
-                                </ul>
-
-                            </div>
-                        `
-                        : ""
-                }
-
-
-                ${
-                    remainingWork.length
-                        ? `
-                            <div>
-
-                                <h3 class="
-                                    mb-3
-                                    font-bold
-                                    text-sy-gold
-                                ">
-                                    الأعمال المتبقية
-                                </h3>
-
-                                <ul class="
-                                    space-y-2
-                                    text-sm
-                                    leading-7
-                                    text-white/70
-                                ">
-
-                                    ${remainingWork.map(item => `
-                                        <li class="flex gap-3">
-
-                                            <span class="
-                                                mt-3
-                                                h-1.5
-                                                w-1.5
-                                                shrink-0
-                                                rounded-full
-                                                bg-sy-sage
-                                            "></span>
-
-                                            <span>
-                                                ${escapeHTML(item)}
-                                            </span>
-
-                                        </li>
-                                    `).join("")}
-
-                                </ul>
-
-                            </div>
-                        `
-                        : ""
-                }
-
-
-                ${
-                    project.challenge
-                        ? `
-                            <div class="
-                                rounded-2xl
-                                border
-                                border-sy-burgundy/20
-                                bg-sy-burgundy/10
-                                p-4
-                            ">
-
-                                <div class="
-                                    text-xs
-                                    font-bold
-                                    text-red-200
-                                ">
-                                    المعوق
-                                </div>
-
-                                <div class="
-                                    mt-2
-                                    text-sm
-                                    leading-7
-                                    text-white/70
-                                ">
-                                    ${escapeHTML(
-                                        project.challenge
-                                    )}
-                                </div>
-
-                            </div>
-                        `
-                        : ""
-                }
-
-
-                ${
-                    project.need
-                        ? `
-                            <div class="
-                                rounded-2xl
-                                border
-                                border-sy-gold/20
-                                bg-sy-gold/10
-                                p-4
-                            ">
-
-                                <div class="
-                                    text-xs
-                                    font-bold
-                                    text-sy-gold
-                                ">
-                                    الاحتياج
-                                </div>
-
-                                <div class="
-                                    mt-2
-                                    text-sm
-                                    leading-7
-                                    text-white/70
-                                ">
-                                    ${escapeHTML(
-                                        project.need
-                                    )}
-                                </div>
-
-                            </div>
-                        `
-                        : ""
-                }
-
-            </div>
+                <footer class="project-detail-footer">
+                    <span>فرع الإنشاءات — متابعة المشاريع والأعمال</span>
+                    <button type="button" data-close-modal>إغلاق التفاصيل</button>
+                </footer>
+            </article>
         `;
 
 
         modal.classList.remove("hidden");
+        modal.setAttribute("aria-hidden", "false");
 
         document.body.classList.add("overflow-hidden");
     }
@@ -1770,6 +1764,7 @@ function renderStoppedProjects() {
         }
 
         modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
 
         document.body.classList.remove("overflow-hidden");
     }
@@ -1778,6 +1773,28 @@ function renderStoppedProjects() {
     /* =========================================================
        Challenges
        ========================================================= */
+
+    function renderMonthlyTables() {
+        const upcoming = Array.isArray(APP_DATA.upcomingProjects) ? APP_DATA.upcomingProjects : [];
+        const contracts = Array.isArray(APP_DATA.contracts) ? APP_DATA.contracts : [];
+        const upcomingCount = $("#upcomingCount");
+        const upcomingTable = $("#upcomingTable");
+        const contractsCount = $("#contractsCount");
+        const contractsTable = $("#contractsTable");
+        if (upcomingCount) upcomingCount.textContent = `${upcoming.length} مشاريع`;
+        if (contractsCount) contractsCount.textContent = `${contracts.length} عقود`;
+        if (upcomingTable) upcomingTable.innerHTML = upcoming.length ? `
+            <div class="overflow-x-auto"><table class="min-w-full text-right text-sm">
+                <thead class="bg-sy-deep text-white"><tr><th class="p-4">#</th><th class="p-4">الجهة / المشروع</th><th class="p-4">نوع المشروع</th><th class="p-4">حالة الطلب</th><th class="p-4">جاهزية الموارد</th><th class="p-4">ملاحظات</th></tr></thead>
+                <tbody>${upcoming.map((x,i)=>`<tr class="border-b border-slate-100"><td class="p-4">${i+1}</td><td class="p-4 font-bold">${escapeHTML(x.name)}</td><td class="p-4">${escapeHTML(x.projectType||'—')}</td><td class="p-4">${escapeHTML(x.requestStatus||'—')}</td><td class="p-4">${escapeHTML(x.resourceReadiness||'—')}</td><td class="p-4">${escapeHTML(x.notes||'—')}</td></tr>`).join('')}</tbody>
+            </table></div>` : `<div class="p-6 text-center text-slate-500">لا توجد مشاريع قادمة مسجلة.</div>`;
+        if (contractsTable) contractsTable.innerHTML = contracts.length ? `
+            <div class="overflow-x-auto"><table class="min-w-full text-right text-sm">
+                <thead class="bg-sy-deep text-white"><tr><th class="p-4">#</th><th class="p-4">المشروع / الموقع</th><th class="p-4">الجهة المتعاقدة</th><th class="p-4">رقم العقد</th><th class="p-4">تاريخ التعاقد</th><th class="p-4">قيمة العقد</th></tr></thead>
+                <tbody>${contracts.map((x,i)=>`<tr class="border-b border-slate-100"><td class="p-4">${i+1}</td><td class="p-4 font-bold">${escapeHTML(x.name)}</td><td class="p-4">${escapeHTML(x.contractor)}</td><td class="p-4">${escapeHTML(x.contractNumber)}</td><td class="p-4">${escapeHTML(x.date)}</td><td class="p-4 font-bold">${escapeHTML(x.value)}</td></tr>`).join('')}</tbody>
+            </table></div>` : `<div class="p-6 text-center text-slate-500">لا توجد عقود مسجلة.</div>`;
+    }
+
 
     function renderChallenges() {
 
@@ -2134,28 +2151,28 @@ function renderRecommendations() {
 
             stats: [
                 {
-                    value: projects.length,
-                    label: "إجمالي المشاريع"
+                    value: projects.length + (Array.isArray(APP_DATA.stoppedProjects) ? APP_DATA.stoppedProjects.length : 0),
+                    label: "إجمالي المشاريع المسجلة"
                 },
                 {
                     value: countByStatus("completed"),
-                    label: "مشاريع منجزة"
+                    label: "مشاريع وأعمال منجزة"
                 },
                 {
                     value: countByStatus("ongoing"),
-                    label: "قيد الإنجاز"
+                    label: "قيد التنفيذ"
                 },
                 {
                     value: countByStatus("study"),
-                    label: "قيد الدراسة"
+                    label: "قيد إعداد الدراسة"
                 },
                 {
                     value: getTotalReviewCount(),
                     label: "قيد التدقيق"
                 },
                 {
-                    value: getTotalMaintenanceCount(),
-                    label: "أعمال الصيانة"
+                    value: (Array.isArray(APP_DATA.stoppedProjects) ? APP_DATA.stoppedProjects.length : 0) + countByStatus("paused"),
+                    label: "مشاريع متوقفة"
                 }
             ]
         });
@@ -2247,7 +2264,7 @@ function renderRecommendations() {
             title: "المشاريع قيد التدقيق",
 
             subtitle:
-                `إجمالي الحالات قيد التدقيق: ${getTotalReviewCount()}.`,
+                `تضم قائمة التدقيق ${getTotalReviewCount()} حالات موزعة بين التدقيق الداخلي والإدارة المركزية.`,
 
             internal: review.internal,
 
@@ -2277,29 +2294,6 @@ function renderRecommendations() {
             empty:
                 "لا توجد مشاريع متوقفة مضافة حاليًا."
         });
-
-
-        /* ---------------------------------------------------------
-           Slide 08 — Maintenance
-           --------------------------------------------------------- */
-
-        slides.push({
-            type: "maintenance",
-
-            kicker: "07 — أعمال الصيانة",
-
-            title: "أعمال الصيانة",
-
-            subtitle:
-                `إجمالي أعمال الصيانة المدرجة: ${getTotalMaintenanceCount()}.`,
-
-            under1000:
-                maintenance.under1000,
-
-            under10000:
-                maintenance.under10000
-        });
-
 
         /* ---------------------------------------------------------
            Slide 09 — Challenges
@@ -3008,262 +3002,7 @@ function renderRecommendations() {
 
 
         /* ---------------------------------------------------------
-           Maintenance
-           --------------------------------------------------------- */
-
-        else if (slide.type === "maintenance") {
-
-            html = `
-
-                <div class="presentation-slide">
-
-                    <div class="presentation-kicker">
-                        ${escapeHTML(slide.kicker)}
-                    </div>
-
-                    <div class="presentation-title">
-                        ${escapeHTML(slide.title)}
-                    </div>
-
-                    <div class="presentation-subtitle">
-                        ${escapeHTML(slide.subtitle)}
-                    </div>
-
-
-                    <div class="
-                        mt-8
-                        grid
-                        gap-5
-                        lg:grid-cols-2
-                    ">
-
-
-                        <div class="
-                            rounded-2xl
-                            border
-                            border-white/10
-                            bg-white/5
-                            p-5
-                        ">
-
-                            <div class="
-                                mb-4
-                                flex
-                                items-center
-                                justify-between
-                            ">
-
-                                <div class="
-                                    font-extrabold
-                                    text-sy-gold
-                                ">
-                                    صيانة دون 1,000$
-                                </div>
-
-                                <div class="
-                                    text-xs
-                                    text-white/40
-                                ">
-                                    ${slide.under1000.length}
-                                </div>
-
-                            </div>
-
-
-                            ${
-                                slide.under1000.length
-                                    ? `
-                                        <div class="space-y-3">
-
-                                            ${slide.under1000.map((item, index) => `
-
-                                                <div class="
-                                                    rounded-xl
-                                                    border
-                                                    border-white/10
-                                                    bg-black/10
-                                                    p-4
-                                                ">
-
-                                                    <div class="
-                                                        flex
-                                                        gap-3
-                                                    ">
-
-                                                        <span class="
-                                                            text-sm
-                                                            font-bold
-                                                            text-sy-gold
-                                                        ">
-                                                            ${String(index + 1).padStart(2, "0")}
-                                                        </span>
-
-                                                        <div class="min-w-0">
-
-                                                            <div class="
-                                                                font-bold
-                                                                leading-6
-                                                                text-white
-                                                            ">
-                                                                ${escapeHTML(
-                                                                    getItemName(item)
-                                                                )}
-                                                            </div>
-
-                                                            ${
-                                                                item.location
-                                                                    ? `
-                                                                        <div class="
-                                                                            mt-1
-                                                                            text-xs
-                                                                            text-white/40
-                                                                        ">
-                                                                            ${escapeHTML(item.location)}
-                                                                        </div>
-                                                                    `
-                                                                    : ""
-                                                            }
-
-                                                        </div>
-
-                                                    </div>
-
-                                                </div>
-
-                                            `).join("")}
-
-                                        </div>
-                                    `
-                                    : `
-                                        <div class="
-                                            text-sm
-                                            text-white/30
-                                        ">
-                                            لا توجد أعمال ضمن هذه الفئة.
-                                        </div>
-                                    `
-                            }
-
-                        </div>
-
-
-                        <div class="
-                            rounded-2xl
-                            border
-                            border-white/10
-                            bg-white/5
-                            p-5
-                        ">
-
-                            <div class="
-                                mb-4
-                                flex
-                                items-center
-                                justify-between
-                            ">
-
-                                <div class="
-                                    font-extrabold
-                                    text-sy-gold
-                                ">
-                                    صيانة دون 10,000$
-                                </div>
-
-                                <div class="
-                                    text-xs
-                                    text-white/40
-                                ">
-                                    ${slide.under10000.length}
-                                </div>
-
-                            </div>
-
-
-                            ${
-                                slide.under10000.length
-                                    ? `
-                                        <div class="space-y-3">
-
-                                            ${slide.under10000.map((item, index) => `
-
-                                                <div class="
-                                                    rounded-xl
-                                                    border
-                                                    border-white/10
-                                                    bg-black/10
-                                                    p-4
-                                                ">
-
-                                                    <div class="
-                                                        flex
-                                                        gap-3
-                                                    ">
-
-                                                        <span class="
-                                                            text-sm
-                                                            font-bold
-                                                            text-sy-gold
-                                                        ">
-                                                            ${String(index + 1).padStart(2, "0")}
-                                                        </span>
-
-                                                        <div class="min-w-0">
-
-                                                            <div class="
-                                                                font-bold
-                                                                leading-6
-                                                                text-white
-                                                            ">
-                                                                ${escapeHTML(
-                                                                    getItemName(item)
-                                                                )}
-                                                            </div>
-
-                                                            ${
-                                                                item.location
-                                                                    ? `
-                                                                        <div class="
-                                                                            mt-1
-                                                                            text-xs
-                                                                            text-white/40
-                                                                        ">
-                                                                            ${escapeHTML(item.location)}
-                                                                        </div>
-                                                                    `
-                                                                    : ""
-                                                            }
-
-                                                        </div>
-
-                                                    </div>
-
-                                                </div>
-
-                                            `).join("")}
-
-                                        </div>
-                                    `
-                                    : `
-                                        <div class="
-                                            text-sm
-                                            text-white/30
-                                        ">
-                                            لا توجد أعمال ضمن هذه الفئة.
-                                        </div>
-                                    `
-                            }
-
-                        </div>
-
-                    </div>
-
-                </div>
-            `;
-        }
-
-
-        /* ---------------------------------------------------------
-           Generic List
+           List
            --------------------------------------------------------- */
 
         else if (slide.type === "list") {
@@ -3703,7 +3442,7 @@ function renderRecommendations() {
     /* =========================================================
        Mobile Sidebar
        ========================================================= */
-function initMobileMenu() {
+    function initMobileMenu() {
         const menuBtn = $("#menuBtn");
         const sidebar = $(".sidebar");
         const overlay = $("#sidebarOverlay");
@@ -3753,71 +3492,54 @@ function initMobileMenu() {
        Active Navigation
        ========================================================= */
 
-    function initActiveNavigation() {
-
-        const links =
-            $$(".nav-link");
-
-        const sections =
-            $$("main section[id]");
-
+  function initActiveNavigation() {
+        const links = $$(".nav-link");
+        const sections = $$("main section[id]");
 
         if (!links.length || !sections.length) {
             return;
         }
 
+        function showSection(targetId) {
+            const cleanId = targetId.replace(/^#/, "");
+            const targetSection = sections.find(sec => sec.id === cleanId) || sections[0];
 
-        const observer =
-            new IntersectionObserver(
-                entries => {
+            if (!targetSection) return;
 
-                    entries.forEach(entry => {
+            // إخفاء جميع الأقسام وإظهار القسم المطلوب فقط
+            sections.forEach(sec => {
+                sec.classList.toggle("active-section", sec.id === targetSection.id);
+            });
 
-                        if (!entry.isIntersecting) {
-                            return;
-                        }
+            // تفعيل الرابط المطابق في القائمة الجانبية
+            links.forEach(link => {
+                const isMatch = link.getAttribute("href") === `#${targetSection.id}`;
+                link.classList.toggle("active", isMatch);
+            });
 
+            // الصعود لأعلى الصفحة عند الانتقال لقسم جديد
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
 
-                        links.forEach(link => {
+        // ربط النقر على روابط القائمة الجانبية وأي زر داخلي (مثل "استعراض الملخص")
+        $$('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", event => {
+                const href = anchor.getAttribute("href");
+                if (!href || href === "#") return;
 
-                            link.classList.remove(
-                                "active"
-                            );
-
-                        });
-
-
-                        const active =
-                            links.find(
-                                link =>
-                                    link.getAttribute("href") ===
-                                    `#${entry.target.id}`
-                            );
-
-
-                        if (active) {
-
-                            active.classList.add(
-                                "active"
-                            );
-
-                        }
-
-                    });
-
-                },
-                {
-                    threshold: 0.25,
-                    rootMargin: "-90px 0px -50% 0px"
+                const targetExists = sections.some(sec => `#${sec.id}` === href);
+                if (targetExists) {
+                    event.preventDefault();
+                    showSection(href);
+                    history.replaceState(null, "", href);
                 }
-            );
+            });
+        });
 
-
-        sections.forEach(
-            section => observer.observe(section)
-        );
+        // إظهار القسم الموجود في الرابط أو القسم الأول (الرئيسية) عند فتح الصفحة
+        const initialHash = window.location.hash || `#${sections[0].id}`;
+        showSection(initialHash);
     }
-
 
     /* =========================================================
        Presentation Events
@@ -3957,48 +3679,30 @@ function initMobileMenu() {
 
     function initModal() {
 
-        const modal =
-            $("#projectModal");
+        const modal = $("#projectModal");
 
-
-        if (!modal) {
+        if (!modal || modal.dataset.eventsBound === "true") {
             return;
         }
 
+        // استخدام التفويض لأن أزرار الإغلاق تُنشأ ديناميكياً عند فتح التفاصيل.
+        modal.addEventListener("click", event => {
+            const closeButton = event.target.closest("[data-close-modal]");
 
-        modal.addEventListener(
-            "click",
-            event => {
-
-                if (
-                    event.target === modal
-                ) {
-
-                    closeProjectModal();
-
-                }
-
+            if (closeButton && modal.contains(closeButton)) {
+                event.preventDefault();
+                event.stopPropagation();
+                closeProjectModal();
+                return;
             }
-        );
 
-
-        const closeButtons =
-            $$(
-                "[data-close-modal]",
-                modal
-            );
-
-
-        closeButtons.forEach(
-            button => {
-
-                button.addEventListener(
-                    "click",
-                    closeProjectModal
-                );
-
+            // إغلاق النافذة عند الضغط على الخلفية فقط، وليس داخل لوحة التفاصيل.
+            if (event.target === modal) {
+                closeProjectModal();
             }
-        );
+        });
+
+        modal.dataset.eventsBound = "true";
     }
 
 
@@ -4150,6 +3854,8 @@ function initMobileMenu() {
 
         renderReview();
 
+        renderMonthlyTables();
+
         renderMaintenance();
 
         renderChallenges();
@@ -4198,11 +3904,6 @@ function initMobileMenu() {
             }`
         );
 
-        console.log(
-            `Maintenance items loaded: ${
-                getTotalMaintenanceCount()
-            }`
-        );
     }
 
 
