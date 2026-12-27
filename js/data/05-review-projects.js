@@ -60,7 +60,7 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
     },
     {
         "id": 207,
-        "name": "مشروع المنصة الرئيسة في ثكنة هنانو",
+        "name": "مشروع رحبة الأشرفية",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 0,
@@ -69,13 +69,27 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "إنشاء",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "مشروع المنصة الرئيسة في ثكنة هنانو – الحالة: قيد التدقيق. في المركزية",
+        "description": "مشروع رحبة الأشرفية – الحالة: قيد التدقيق. في المركزية",
+        "images": []
+    },
+    {
+        "id": 208,
+        "name": "مشروع حواجز مداخل مدينة حلب",
+        "statusLabel": "قيد التدقيق – في الإدارة المركزية",
+        "location": "حلب",
+        "progress": 0,
+        "stage": "في الإدارة المركزية",
+        "assignmentDate": "15/07/2026",
+        "projectType": "إنشاء",
+        "requestingEntity": "قيادة الأمن الداخلي",
+        "notes": "في المركزية",
+        "description": "مشروع حواجز مداخل مدينة حلب – الحالة: قيد التدقيق. في المركزية",
         "images": []
     }
 ], unspecified: [
     {
         "id": 301,
-        "name": "ترميم طابق السكن في قسم الصالحين",
+        "name": "مشروع قسم شرطة الصالحين",
         "statusLabel": "قيد التدقيق",
         "location": "حلب",
         "progress": 90,
@@ -113,6 +127,20 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "",
         "description": "قسم شرطة هنانو – الحالة: قيد التدقيق.",
+        "images": []
+    },
+    {
+        "id": 304,
+        "name": "تأهيل قسم شرطة حلب الجديدة وفرع مكافحة المخدرات (بناء واحد)",
+        "statusLabel": "قيد التدقيق",
+        "location": "حلب",
+        "progress": 90,
+        "stage": "تدقيق داخلي",
+        "assignmentDate": "01/11/2026",
+        "projectType": "توريد وشراء",
+        "requestingEntity": "قيادة الأمن الداخلي",
+        "notes": "",
+        "description": "تأهيل قسم شرطة حلب الجديدة وفرع مكافحة المخدرات (بناء واحد) – الحالة: قيد التدقيق.",
         "images": []
     }
 ] } });

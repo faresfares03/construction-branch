@@ -16,7 +16,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 56%، والنسبة الفعلية 20%، والانحراف -36%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": ["assets/projects/401/1.jpg",]
+        "images": ["assets/projects/401/1.jpg",
+            "assets/projects/401/2.jpg",
+            "assets/projects/401/3.jpg",
+        ]
     },
 {
         "id": 402,
@@ -34,7 +37,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 65%، والانحراف -35%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/402/1.jpg",
+            "assets/projects/402/2.jpg",
+            "assets/projects/402/3.jpg",
+        ]
     },
 {
         "id": 403,
@@ -54,6 +60,7 @@ Object.assign(APP_DATA, { executionProjects: [
         "remainingWork": [],
         "images": ["assets/projects/403/1.jpg",
             "assets/projects/403/2.jpg",
+            "assets/projects/403/3.jpg",
         ]
     },
 {
@@ -72,7 +79,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 80%، والنسبة الفعلية 60%، والانحراف -20%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/405/1.jpg",
+            "assets/projects/405/2.jpg",
+            "assets/projects/405/3.jpg",
+        ]
     },
 {
         "id": 407,
@@ -92,7 +102,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 15%، والنسبة الفعلية 15%، والانحراف 0%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/407/1.jpg",
+            "assets/projects/407/2.jpg",
+            "assets/projects/407/3.jpg",
+        ]
     },
 {
         "id": 408,
@@ -112,28 +125,34 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 90%، والانحراف -10%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/408/1.jpg",
+            "assets/projects/408/2.jpg",
+            "assets/projects/408/3.jpg",
+        ]
     },
-// {
-//         "id": 410,
-//         "name": "قسم المرور – شمسيات ومغسلة",
-//         "status": "ongoing",
-//         "statusLabel": "قيد التنفيذ",
-//         "location": "حلب",
-//         "phase": "تنفيذ الأنشطة",
-//         "plannedProgress": 100,
-//         "actualProgress": 90,
-//         "deviation": -10,
-//         "progress": 90,
-//         "reasons": "",
-//         "challenge": "",
-//         "requestingEntity": "قيادة الأمن الداخلي",
-//         "projectType": "تنفيذ",
-//         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 90%، والانحراف -10%.",
-//         "completedWork": [],
-//         "remainingWork": [],
-//         "images": []
-//     },
+{
+        "id": 410,
+        "name": "إعادة تأهيل مبنى فرع القوى البشرية",
+        "status": "ongoing",
+        "statusLabel": "قيد التنفيذ",
+        "location": "حلب",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 100,
+        "actualProgress": 90,
+        "deviation": -10,
+        "progress": 90,
+        "reasons": "",
+        "challenge": "",
+        "requestingEntity": "قيادة الأمن الداخلي",
+        "projectType": "تنفيذ",
+        "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 90%، والانحراف -10%.",
+        "completedWork": [],
+        "remainingWork": [],
+        "images": ["assets/projects/410/1.jpg",
+            "assets/projects/410/2.jpg",
+            "assets/projects/410/3.jpg",
+        ]
+    },
 // {
 //         "id": 411,
 //         "name": "تغيير مسار الصرف الصحي لحمامات الرجال والنساء في فرع الهجرة والجوازات في حلب",
@@ -172,7 +191,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 50%، والنسبة الفعلية 45%، والانحراف -5%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/412/1.jpg",
+            "assets/projects/412/2.jpg",
+            "assets/projects/412/3.jpg",
+        ]
     },
 {
         "id": 413,
@@ -190,7 +212,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 85%، والنسبة الفعلية 70%، والانحراف -15%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/413/1.jpg",
+            "assets/projects/413/2.jpg",
+            "assets/projects/413/3.jpg",
+        ]
     },
 {
         "id": 414,
@@ -210,7 +235,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 50%، والنسبة الفعلية 50%، والانحراف 0%.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/414/1.jpg",
+            "assets/projects/414/2.jpg",
+            "assets/projects/414/3.jpg",
+        ]
     },
 {
         "id": 415,
@@ -221,7 +249,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "تأهيل مبنى فرع الإنشاءات الجديد – قيد التنفيذ.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/415/1.jpg",
+            "assets/projects/415/2.jpg",
+            "assets/projects/415/3.jpg",
+        ]
     },
 {
         "id": 416,
@@ -232,7 +263,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "description": "قسم أمن طرق بردى – قيد التنفيذ.",
         "completedWork": [],
         "remainingWork": [],
-        "images": []
+        "images": ["assets/projects/416/1.jpg",
+            "assets/projects/416/2.jpg",
+            "assets/projects/416/3.jpg",
+        ]
     },
 {
         "id": 417,
@@ -267,5 +301,23 @@ Object.assign(APP_DATA, { executionProjects: [
         "reasons": "",
         "challenge": "",
         "images": []
+},
+{
+    "id": 418,
+        "name": "منصة ثكنة هنانو – المرحلة الثانية",
+        "status": "ongoing",
+        "statusLabel": "قيد التنفيذ – مرحلة استدراج العروض",
+        "location": "حلب",
+        "phase": "استدراج العروض",
+        "progress": 0,
+        "requestingEntity": "قيادة الأمن الداخلي",
+        "projectType": "ترميم",
+        "description": "منصة ثكنة هنانو – المرحلة الثانية – قيد التنفيذ، في مرحلة استدراج العروض.",
+        "completedWork": [],
+        "remainingWork": [],
+        "reasons": "",
+        "challenge": "",
+        "images": []
 }
+
 ] });
