@@ -23,7 +23,7 @@ Object.assign(APP_DATA, { stoppedProjects: [
     {
         "id": 3,
         "name": "تأهيل قسم شرطة الحمدانية",
-        "stopDate": "01/04/2026",
+        "stopDate": "05/10/2026",
         "status": "stopped",
         "reason": "البناء موجود في حرم الطريق",
         "actionsTaken": "التواصل والتنسيق مع مجلس المدينة",

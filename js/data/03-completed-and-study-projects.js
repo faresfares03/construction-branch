@@ -2,7 +2,7 @@
 Object.assign(APP_DATA, { review: { internal: [], central: [
     {
         "id": 201,
-        "name": "قسم شرطة باب الفرج",
+        "name": "تأهيل قسم شرطة باب الفرج",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 95,
@@ -11,12 +11,12 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "ترميم",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "قسم شرطة باب الفرج – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل قسم شرطة باب الفرج – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 202,
-        "name": "قسم شرطة باب النصر",
+        "name": "تأهيل قسم شرطة باب النصر",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 95,
@@ -25,12 +25,12 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "ترميم",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "قسم شرطة باب النصر – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل قسم شرطة باب النصر – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 204,
-        "name": "مديرية أمن السفيرة",
+        "name": "تأهيل مديرية أمن السفيرة",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 95,
@@ -39,12 +39,12 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "ترميم",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "مديرية أمن السفيرة – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل مديرية أمن السفيرة – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 205,
-        "name": "فرع التسليح",
+        "name": "تأهيل فرع التسليح",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 95,
@@ -53,12 +53,12 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "ترميم",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "فرع التسليح – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل فرع التسليح – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 206,
-        "name": "وحدة فوج المراقبة CMU",
+        "name": "تأهيل وحدة فوج المراقبة CMU",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 95,
@@ -67,12 +67,12 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "ترميم",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "وحدة فوج المراقبة CMU – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل وحدة فوج المراقبة CMU – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 207,
-        "name": "مشروع رحبة الأشرفية",
+        "name": "تأهيل  رحبة الأشرفية",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
         "progress": 90,
@@ -81,21 +81,21 @@ Object.assign(APP_DATA, { review: { internal: [], central: [
         "projectType": "إنشاء",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "مشروع رحبة الأشرفية – الحالة: قيد التدقيق. في المركزية",
+        "description": "تأهيل  رحبة الأشرفية – الحالة: قيد التدقيق. في المركزية",
         "images": []
     },
     {
         "id": 208,
-        "name": "مشروع حواجز مداخل مدينة حلب",
+        "name": "إنشاء حواجز مداخل مدينة حلب",
         "statusLabel": "قيد التدقيق – في الإدارة المركزية",
         "location": "حلب",
-        "progress": 0,
+        "progress": 85,
         "stage": "في الإدارة المركزية",
         "assignmentDate": "15/07/2026",
         "projectType": "إنشاء",
         "requestingEntity": "قيادة الأمن الداخلي",
         "notes": "في المركزية",
-        "description": "مشروع حواجز مداخل مدينة حلب – الحالة: قيد التدقيق. في المركزية",
+        "description": "إنشاء حواجز مداخل مدينة حلب – الحالة: قيد التدقيق. في المركزية",
         "images": []
     }
 // ], unspecified: [
