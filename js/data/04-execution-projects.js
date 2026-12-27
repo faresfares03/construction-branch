@@ -25,6 +25,27 @@ Object.assign(APP_DATA, { executionProjects: [
         ]
     },
     {
+       "id": 409,
+       "name": "ترميم محدود - غرف العلاقات في مبنى قيادة الأمن الداخلي",
+       "status": "ongoing", 
+        "statusLabel": "قيد التنفيذ", 
+        "location": "حلب",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 85,
+        "actualProgress": 85,
+        "deviation": 0,
+        "progress": 85,
+        "requestingEntity": "قيادة الأمن الداخلي",
+        "projectType": "ترميم",
+        "description":"ترميم محدود - غرف العلاقات في مبنى قيادة الأمن الداخلي – قيد التنفيذ",
+        "completedWork": [],
+        "remainingWork": [],
+        "reasons": "",
+        "challenge": "",
+        "images": []  
+
+    },
+    {
         "id": 410,
         "name": "تأهيل مبنى فرع القوى البشرية",
         "status": "ongoing",
@@ -331,7 +352,8 @@ Object.assign(APP_DATA, { executionProjects: [
         "reasons": "",
         "challenge": "",
         "images": []
-    }
+    },
+    
     // ,{
     //     "id": 411,
     //     "name": "تغيير مسار الصرف الصحي لحمامات الرجال والنساء في فرع الهجرة والجوازات في حلب",
