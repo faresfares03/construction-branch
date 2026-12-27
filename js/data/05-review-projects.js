@@ -583,6 +583,7 @@ Object.assign(APP_DATA, { projects: [
         "name": "إنشاء حواجز مديرية أمن إعزاز",
         "status": "study",
         "statusLabel": "قيد الدراسة",
+         "location": "منطقة إعزاز",
         "progress": 20,
         "phase": "",
         "description": "مشروع حواجز الريف – قيد الدراسة.",
