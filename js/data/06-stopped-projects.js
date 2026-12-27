@@ -12,7 +12,7 @@ Object.assign(APP_DATA, { stoppedProjects: [
     },
     {
         "id": 2,
-        "name": "إعادة تأهيل قسم شرطة ميلسون",
+        "name": "إعادة تأهيل قسم شرطة ميسلون",
         "stopDate": "01/04/2026",
         "status": "stopped",
         "reason": "عدم تسليم الموقع من قبل المشغّل.",
