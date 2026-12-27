@@ -597,7 +597,7 @@ Object.assign(APP_DATA, { projects: [
 
     {
         "id": 404,
-        "name": "تأهيل خط الكهرباء (توتر متوسط) مع المولدة – سجن حلب المركزي",
+        "name": "إنشاء خط الكهرباء (توتر متوسط) مع المولدة – سجن حلب المركزي",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "حلب",
@@ -610,7 +610,7 @@ Object.assign(APP_DATA, { projects: [
         "challenge": "",
         "requestingEntity": "قيادة الأمن الداخلي",
         "projectType": "تنفيذ",
-        "description": "تأهيل خط الكهرباء (توتر متوسط) مع المولدة – سجن حلب المركزي – مشروع منجز.",
+        "description": "إنشاء خط الكهرباء (توتر متوسط) مع المولدة – سجن حلب المركزي – مشروع منجز.",
         "completedWork": [],
         "remainingWork": [],
         "images": []
