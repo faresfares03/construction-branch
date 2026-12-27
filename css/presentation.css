@@ -32,7 +32,12 @@ body {
     background: #E8EAE3;
     direction: rtl;
 }
-
+.recommendation-card h3 {
+    margin: 0;
+    color: #054239;
+    font-size: 17px;
+    line-height: 1.7;
+}
 button,
 a {
     font: inherit;

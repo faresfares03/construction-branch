@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#002623">
     <meta name="description" content="العرض التنفيذي لأعمال ومشاريع فرع الإنشاءات">
     <title>عرض أعمال ومشاريع فرع الإنشاءات</title>
+    <link rel="icon" type="image/png" href="assets/logo/logo-emblem.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,12 @@
     <link rel="stylesheet" href="css/presentation.css">
 
     <style>
-        /* تنسيقات شريحة إنجازات الفرع */
+        /* إصلاح لون عنوان بطاقات التحديات العملياتية */
+        .recommendation-card h3 {
+            color: #054239;
+        }
+
+        /* تنسيقات شريحة التطوير الإداري والتنظيمي */
         .achievement-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -102,12 +108,6 @@
             line-height: 1.9;
         }
 
-        .achievement-result {
-            padding-top: 12px;
-            border-top: 1px solid #e8e9e2;
-        }
-
-        .achievement-result strong,
         .achievement-notes strong {
             display: block;
             margin-bottom: 5px;
@@ -115,7 +115,6 @@
             font-size: 0.86rem;
         }
 
-        .achievement-result span,
         .achievement-notes span {
             color: #37443e;
             font-size: 0.88rem;
@@ -182,7 +181,7 @@
     <div class="presentation-shell">
         <header class="topbar">
             <div class="brand">
-                <span class="brand-mark brand-logo-wrap"><img src="assets/logo/logo-emblem.png" alt="شعار إدارة الإنشاءات"></span>
+                <span class="brand-mark brand-logo-wrap"><img src="assets/logo/logo-emblem.png" alt="شعار فرع الإنشاءات"></span>
                 <div>
                     <strong id="topBranchName">فرع الإنشاءات</strong>
                     <small>العرض التنفيذي للأعمال والمشاريع</small>
@@ -202,15 +201,12 @@
             <section class="slide slide-cover active" data-title="الغلاف">
                 <div class="cover-pattern"></div>
                 <div class="cover-content">
-                    <!-- <div class="cover-logo-wrap">
-                        <img src="assets/logo/logo-emblem.png" alt="الشعار الرسمي لإدارة الإنشاءات">
-                    </div> -->
                     <span class="eyebrow">الجمهورية العربية السورية</span>
                     <span class="eyebrow" id="coverCommand">قيادة الأمن الداخلي بمحافظة حلب</span>
                     <div class="gold-line"></div>
                     <p class="cover-kicker">عرض تنفيذي</p>
                     <h1 id="coverTitle">أعمال ومشاريع<br>فرع الإنشاءات</h1>
-                    <p class="cover-description">عرض موجز للمشاريع المنجزة والجارية والدراسات والاحتياجات والتوصيات.</p>
+                    <p class="cover-description">عرض موجز للمشاريع المنجزة والجارية والدراسات والتحديات والاحتياجات.</p>
                     <div class="cover-meta">
                         <span id="coverPeriod">العام 2026</span>
                         <span class="meta-separator"></span>
@@ -243,12 +239,12 @@
                 </div>
             </section>
 
-            <!-- شريحة الإنجازات الجديدة -->
-            <section class="slide" data-title="إنجازات الفرع">
+            <!-- شريحة التطوير الإداري والتنظيمي -->
+            <section class="slide" data-title="التطوير الإداري والتنظيمي">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">02 / الإنجازات النوعية</span>
-                        <h2>إنجازات الفرع</h2>
+                        <span class="eyebrow">02 / التطوير الإداري والتنظيمي</span>
+                        <h2>التطوير الإداري والتنظيمي</h2>
                         <p>أبرز الأعمال التطويرية والإدارية والإجراءات المتخذة لتحسين كفاءة العمل.</p>
                     </div>
                     <span class="section-number">02</span>
@@ -283,7 +279,7 @@
                 <div class="content-grid two-columns">
                     <article class="panel">
                         <div class="panel-heading">
-                            <h3>قيد التنفيذ</h3>
+                            <h3>قيد الإنجاز</h3>
                             <span class="count-badge" id="ongoingCount">0</span>
                         </div>
                         <div id="ongoingProjects" class="compact-list"></div>
@@ -298,8 +294,6 @@
                 </div>
             </section>
 
-           
-
             <section class="slide" data-title="المشاريع المتوقفة">
                 <div class="slide-heading">
                     <div>
@@ -311,31 +305,40 @@
                 </div>
                 <div id="pausedProjects" class="project-grid"></div>
             </section>
-<section class="slide" data-title="المشاريع قيد التدقيق">
-                <div class="slide-heading"><div><span class="eyebrow">06 / المشاريع قيد التدقيق</span><h2>المشاريع المحالة للتدقيق</h2><p>عرض الحالات التي وردت في التقرير مع تمييز الحالات التي لم تحدد جهة التدقيق.</p></div><span class="section-number">06</span></div>
+
+            <section class="slide" data-title="المشاريع قيد التدقيق">
+                <div class="slide-heading">
+                    <div>
+                        <span class="eyebrow">06 / المشاريع قيد التدقيق</span>
+                        <h2>المشاريع المحالة للتدقيق</h2>
+                        <p>عرض الحالات التي وردت في التقرير مع تمييز جهة التدقيق.</p>
+                    </div>
+                    <span class="section-number">06</span>
+                </div>
                 <div class="content-grid two-columns">
                     <article class="panel"><div class="panel-heading"><h3>الإدارة المركزية</h3></div><div id="centralReviewSlide" class="compact-list"></div></article>
                     <article class="panel"><div class="panel-heading"><h3>جهة التدقيق غير محددة</h3></div><div id="unspecifiedReviewSlide" class="compact-list"></div></article>
                 </div>
             </section>
 
-<section class="slide" data-title="المشاريع القادمة والمتوقعة">
+            <section class="slide" data-title="المشاريع القادمة والمتوقعة">
                 <div class="slide-heading"><div><span class="eyebrow">07 / المشاريع القادمة</span><h2>المشاريع القادمة والمتوقعة</h2><p>متابعة الطلبات المستعجلة وجاهزية الموارد قبل المباشرة.</p></div><span class="section-number">07</span></div>
                 <div id="upcomingProjectsSlide" class="compact-list"></div>
             </section>
+
             <section class="slide" data-title="العقود والمناقصات">
                 <div class="slide-heading"><div><span class="eyebrow">08 / العقود والمناقصات</span><h2>العقود المبرمة خلال الشهر</h2><p>بيانات العقود وأرقامها والجهات المتعاقدة والقيم المالية.</p></div><span class="section-number">08</span></div>
                 <div id="contractsSlide" class="compact-list"></div>
             </section>
 
-<section class="slide" data-title="التحديات">
+            <section class="slide" data-title="التحديات التنظيمية">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">09 / التحديات</span>
-                        <h2>التحديات والمعوقات</h2>
-                        <p>أبرز العوامل التي قد تؤثر في سير العمل ومواعيد الإنجاز.</p>
+                        <span class="eyebrow">07 / التحديات التنظيمية</span>
+                        <h2>التحديات التنظيمية</h2>
+                        <p>أبرز المعوقات التنظيمية والقانونية التي تؤثر في سير العمل ومواعيد الإنجاز.</p>
                     </div>
-                    <span class="section-number">09</span>
+                    <span class="section-number">07</span>
                 </div>
                 <div id="challengesList" class="feature-list"></div>
             </section>
@@ -343,37 +346,25 @@
             <section class="slide" data-title="الاحتياجات">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">10 / متطلبات العمل</span>
+                        <span class="eyebrow">08 / متطلبات العمل</span>
                         <h2>الاحتياجات والأولويات</h2>
                         <p>المتطلبات المسجلة لدعم استمرارية التنفيذ ورفع كفاءة المتابعة.</p>
                     </div>
-                    <span class="section-number">10</span>
+                    <span class="section-number">08</span>
                 </div>
                 <div id="needsList" class="feature-list"></div>
             </section>
 
-            <section class="slide" data-title="التوصيات">
+            <section class="slide" data-title="التحديات العملياتية">
                 <div class="slide-heading">
                     <div>
-                        <span class="eyebrow">11 / الإجراءات المقترحة</span>
-                        <h2>التوصيات</h2>
-                        <p>إجراءات مقترحة لتحسين الأداء وتسريع إنجاز الأعمال وفق الأصول المعتمدة.</p>
+                        <span class="eyebrow">09 / التحديات العملياتية</span>
+                        <h2>التحديات العملياتية</h2>
+                        <p>أبرز التحديات الميدانية والتشغيلية التي تواجه كوادر الفرع أثناء العمل.</p>
                     </div>
-                    <span class="section-number">11</span>
+                    <span class="section-number">09</span>
                 </div>
                 <div id="recommendationsList" class="recommendation-grid"></div>
-            </section>
-
-            <section class="slide" data-title="خطة العمل القادمة">
-                <div class="slide-heading">
-                    <div>
-                        <span class="eyebrow">12 / المتابعة المستقبلية</span>
-                        <h2>خطة العمل القادمة</h2>
-                        <p>محاور المتابعة والخطوات التالية وفق البيانات المتاحة.</p>
-                    </div>
-                    <span class="section-number">12</span>
-                </div>
-                <div id="roadmapList" class="roadmap"></div>
             </section>
 
             <section class="slide slide-closing" data-title="الختام">
@@ -381,7 +372,7 @@
                     <span class="eyebrow">فرع الإنشاءات</span>
                     <div class="gold-line"></div>
                     <h2>نحو تنفيذ أكثر كفاءة<br>ومتابعة أكثر فاعلية</h2>
-                    <p>عرض الأعمال والمشاريع والاحتياجات والتوصيات</p>
+                    <p>عرض الأعمال والمشاريع والتحديات والاحتياجات</p>
                     <span id="closingPeriod" class="closing-period">2026</span>
                 </div>
             </section>
@@ -393,7 +384,7 @@
                 <div class="progress-track"><div id="progressFill"></div></div>
                 <div class="slide-counter">
                     <span id="currentSlide">1</span> /
-                    <span id="totalSlides">13</span>
+                    <span id="totalSlides">11</span>
                 </div>
             </div>
             <button id="nextBtn" class="nav-button primary" type="button">التالي →</button>
@@ -415,77 +406,67 @@
     <script src="js/data/10-roadmap.js"></script>
     <script src="js/data/99-legacy-maintenance.js"></script>
     <script src="js/data/12-upcoming-projects.js"></script>
-<script src="js/data/13-contracts.js"></script>
-<script src="js/data/11-finalize.js"></script>
+    <script src="js/data/13-contracts.js"></script>
+    <script src="js/data/11-finalize.js"></script>
     <script src="js/presentation.js"></script>
 
     <script>
-        /*
-         * مصفوفة إنجازات الفرع:
-         * لإضافة إنجاز جديد، أضف عنصرًا جديدًا إلى هذه المصفوفة.
-         *
-         * الحالات المعتمدة:
-         * completed  = مكتمل
-         * discussion = قيد المناقشة
-         * processing = قيد المعالجة
-         */
         const branchAchievements = [
             {
                 id: 1,
-                title: "إعداد الهيكلية التنظيمية لفرع الإنشاءات",
+                title: "تقديم وتطوير مقترح للهيكلية التنظيمية للفرع",
                 category: "التطوير الإداري والتنظيمي",
                 department: "إدارة الفرع",
                 status: "completed",
-                description: "إعداد هيكلية تنظيمية لفرع الإنشاءات توضح التقسيمات الإدارية والفنية، وتحدد الاختصاصات والمسؤوليات وخطوط الإشراف والتنسيق بين الأقسام.",
-                outcome: "إعداد هيكلية تنظيمية محددة للاختصاصات والمسؤوليات، بما يدعم تنظيم العمل وتوضيح مرجعيات المتابعة والتنسيق داخل الفرع.",
-                notes: ""
+                description: "تقديم وتطوير مقترح للهيكلية التنظيمية للفرع يكون معمماً على جميع فروع المحافظات بالتنسيق مع الإدارة المركزية."
             },
             {
                 id: 2,
                 title: "مناقشة وتوحيد أسس تدقيق الدراسات مع الإدارة المركزية",
-                category: "تطوير الإجراءات الفنية",
-                department: "قسم الدراسات",
-                status: "discussion",
-                description: "العمل على مناقشة أسس وإجراءات تدقيق الدراسات الهندسية مع الإدارة المركزية، بهدف الوصول إلى منهجية موحدة وواضحة للمراجعة الفنية.",
-                outcome: "الموضوع قيد المناقشة، ولم يتم اعتماد أسس نهائية حتى تاريخه.",
-                notes: "تُستكمل المناقشات بالتنسيق مع الإدارة المركزية تمهيدًا للتوافق على الأسس المقترحة واعتمادها أصولًا."
+                category: "التطوير الإداري والتنظيمي",
+                department: "إدارة الفرع",
+                status: "completed",
+                description: "تطوير أسس التدقيق لتكون أكثر ملاءمة لطبيعة واحتياجات المرحلة."
             },
             {
                 id: 3,
                 title: "تطوير آلية عمل قسم الدراسات",
-                category: "تطوير الأداء الفني",
-                department: "قسم الدراسات",
+                category: "التطوير الإداري والفني",
+                department: "إدارة الفرع",
                 status: "completed",
-                description: "تطوير آلية العمل في قسم الدراسات من خلال تنظيم سير إعداد الدراسات ومراجعتها ومتابعتها، وتوضيح خطوات العمل والمسؤوليات المرتبطة بها.",
-                outcome: "تنظيم إجراءات العمل في القسم وتحسين وضوح مراحل إعداد الدراسات ومراجعتها ومتابعتها."
+                description: "إعداد دليل إجرائي لإنجاز الدراسات الهندسية ضمن فرع الإنشاءات لضمان توحيد المنهجية واتخاذ السبل الهندسية الأقصر والأكثر فعالية."
             },
             {
                 id: 4,
                 title: "تطوير آلية عمل قسم الإشراف والتنفيذ",
-                category: "تطوير الأداء التنفيذي",
-                department: "قسم الإشراف والتنفيذ",
-                status: "completed",
-                description: "تطوير آلية متابعة الأعمال الميدانية والإشراف على تنفيذ المشاريع، مع تعزيز تنظيم المهام والتنسيق بين الكوادر الفنية والجهات ذات الصلة.",
-                outcome: "تحسين تنظيم أعمال الإشراف والمتابعة التنفيذية وتوضيح مسؤوليات متابعة سير المشاريع."
+                category: "التطوير الإداري والفني",
+                department: "إدارة الفرع",
+                status: "in-progress",
+                description: "إعداد دليل إجرائي للإشراف والمتابعة الميدانية وإدارة المشاريع المنفذة لضمان ضبط الجودة والالتزام الأمثل بتخطيط العمل."
             },
             {
                 id: 5,
-                title: "معالجة ملف مشروع مدرسة الشرطة المتوقف",
-                category: "معالجة الملفات العالقة",
-                department: "إدارة الفرع بالتنسيق مع الجهات المعنية",
-                status: "processing",
-                description: "متابعة ملف مشروع مدرسة الشرطة المتوقف، وحصر المعطيات المرتبطة به، وتشكيل اللجان اللازمة وإعداد التقارير لعرض واقع المشروع والإجراءات المطلوبة لمعالجة وضعه.",
-                outcome: "تشكيل اللجان المعنية، وإعداد التقارير اللازمة، ورفعها إلى الإدارة المركزية للنظر في الإجراءات المناسبة.",
-                notes: "المشروع متوقف منذ 25/10/2025، ولا يوجد عقد فعال قيد التنفيذ وفق البيانات المتاحة. ولا تُعد المعالجة نهائية إلى حين صدور القرار أو اعتماد الإجراء المناسب من الجهات المختصة."
+                title: "معالجة متعلقات العقود من عهد النظام البائد",
+                category: "معالجة المشاريع المتعثرة",
+                department: "إدارة الفرع",
+                status: "in-progress",
+                description: "إغلاق متعلقات عقود لـ 6 مشاريع من أصل 9 مرتبطة بتعاقدات في عهد النظام البائد."
             },
             {
                 id: 6,
                 title: "استحداث آلية للتدقيق الداخلي للدراسات الهندسية",
-                category: "الرقابة وضبط الجودة",
-                department: "قسم الدراسات",
+                category: "التطوير الإداري والفني",
+                department: "إدارة الفرع",
                 status: "completed",
-                description: "استحداث آلية للتدقيق الداخلي للدراسات الهندسية قبل إحالتها إلى الجهات المعنية، بهدف مراجعة محتواها والتحقق من استيفائها للمتطلبات الفنية.",
-                outcome: "إدراج مرحلة للتدقيق الداخلي ضمن إجراءات العمل على الدراسات الهندسية، بما يعزز المراجعة الفنية ويرفع مستوى ضبط الجودة قبل الإحالة."
+                description: "استحداث آلية للتدقيق الداخلي للدراسات الهندسية ضمن الفرع، بهدف مراجعة الدراسات والتحقق من استيفائها للمتطلبات الفنية قبل إحالتها إلى الإدارة المركزية، بما يسهم في رفع جودة الدراسات وتقليل الملاحظات وإعادة الإحالة."
+            },
+            {
+                id: 7,
+                title: "قضية مقرات وزارة الداخلية في محافظة حلب",
+                category: "التطوير الإداري والفني",
+                department: "إدارة الفرع",
+                status: "in-progress",
+                description: "يتم الاتفاق مع مجلس المدينة والمحافظة لإبرام عقد تخصيص لكافة المباني المشغولة من قبل وزارة الداخلية في محافظة حلب لمدة 10 سنوات مقابل ترميمها."
             }
         ];
 
@@ -500,12 +481,8 @@
                     label: "مكتمل",
                     className: "completed"
                 },
-                discussion: {
-                    label: "قيد المناقشة",
-                    className: "discussion"
-                },
-                processing: {
-                    label: "قيد المعالجة",
+                "in-progress": {
+                    label: "قيد الاستكمال",
                     className: "processing"
                 }
             };
@@ -518,32 +495,28 @@
                 "'": "&#39;"
             })[char]);
 
+            const totalCount = branchAchievements.length;
             const completedCount = branchAchievements.filter(item => item.status === "completed").length;
-            const discussionCount = branchAchievements.filter(item => item.status === "discussion").length;
-            const processingCount = branchAchievements.filter(item => item.status === "processing").length;
+            const inProgressCount = totalCount - completedCount;
 
             summaryContainer.innerHTML = `
                 <div class="achievement-summary-item">
+                    <strong>${totalCount}</strong>
+                    <span>إجمالي الملفات المسجلة</span>
+                </div>
+                <div class="achievement-summary-item">
                     <strong>${completedCount}</strong>
-                    <span>إنجازات مكتملة</span>
+                    <span>مكتملة</span>
                 </div>
                 <div class="achievement-summary-item">
-                    <strong>${discussionCount}</strong>
-                    <span>موضوعات قيد المناقشة</span>
-                </div>
-                <div class="achievement-summary-item">
-                    <strong>${processingCount}</strong>
-                    <span>ملفات قيد المعالجة</span>
+                    <strong>${inProgressCount}</strong>
+                    <span>قيد الاستكمال أو المتابعة</span>
                 </div>
             `;
 
             cardsContainer.innerHTML = branchAchievements.map(item => {
-                const status = statusConfig[item.status] || statusConfig.processing;
-                const statusClass = item.status === "completed"
-                    ? ""
-                    : item.status === "discussion"
-                        ? "status-discussion"
-                        : "status-processing";
+                const status = statusConfig[item.status] || statusConfig["in-progress"];
+                const statusClass = item.status === "completed" ? "" : "status-processing";
 
                 return `
                     <article class="achievement-card ${statusClass}">
@@ -558,22 +531,10 @@
 
                         <p>${escapeHTML(item.description)}</p>
 
-                        <div class="achievement-result">
-                            <strong>النتيجة / المخرج</strong>
-                            <span>${escapeHTML(item.outcome)}</span>
-                        </div>
-
                         ${item.department ? `
                             <div class="achievement-notes">
                                 <strong>الجهة المعنية</strong>
                                 <span>${escapeHTML(item.department)}</span>
-                            </div>
-                        ` : ""}
-
-                        ${item.notes ? `
-                            <div class="achievement-notes">
-                                <strong>ملاحظات</strong>
-                                <span>${escapeHTML(item.notes)}</span>
                             </div>
                         ` : ""}
                     </article>

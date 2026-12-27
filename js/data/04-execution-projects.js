@@ -39,7 +39,7 @@ Object.assign(APP_DATA, { executionProjects: [
         "challenge": "",
         "requestingEntity": "قيادة الأمن الداخلي",
         "projectType": "تنفيذ",
-        "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 0%، والانحراف 0%.",
+        "description": "مرحلة العمل الحالية: تنفيذ الأنشطة. النسبة المخططة 100%، والنسبة الفعلية 75%.",
         "completedWork": [],
         "remainingWork": [],
         "images": [
@@ -163,6 +163,26 @@ Object.assign(APP_DATA, { executionProjects: [
         ]
     },
     {
+        "id": 416,
+        "name": "تأهيل مركز أمن الطرق - بردة",
+        "status": "ongoing",
+        "statusLabel": "قيد التنفيذ",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 50,
+        "actualProgress": 50,
+        "deviation": 0,
+        "progress": 50,
+        "projectType": "تأهيل",
+        "description": "تأهيل مركز أمن الطرق - بردة – قيد التنفيذ.",
+        "completedWork": [],
+        "remainingWork": [],
+        "images": [
+            "assets/projects/416/1.jpg",
+            "assets/projects/416/2.jpg",
+            "assets/projects/416/3.jpg"
+        ]
+    },
+    {
         "id": 412,
         "name": "مركز مرور الزربة",
         "status": "ongoing",
@@ -184,6 +204,26 @@ Object.assign(APP_DATA, { executionProjects: [
             "assets/projects/412/1.jpg",
             "assets/projects/412/2.jpg",
             "assets/projects/412/3.jpg"
+        ]
+    },
+    {
+        "id": 415,
+        "name": "تأهيل مبنى قسم شرطة الشيخ مقصود",
+        "status": "ongoing",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 30,
+        "actualProgress": 30,
+        "deviation": 30,
+        "progress": 30,
+        "statusLabel": "قيد التنفيذ",
+        "projectType": "تأهيل",
+        "description": "تأهيل مبنى قسم شرطة الشيخ مقصود – قيد التنفيذ.",
+        "completedWork": [],
+        "remainingWork": [],
+        "images": [
+            "assets/projects/415/1.jpg",
+            "assets/projects/415/2.jpg",
+            "assets/projects/415/3.jpg"
         ]
     },
     {
@@ -238,6 +278,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "status": "ongoing",
         "statusLabel": "قيد التنفيذ",
         "location": "حلب",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 1,
+        "actualProgress": 1,
+        "deviation": 1,
         "progress": 1,
         "requestingEntity": "قيادة الأمن الداخلي",
         "projectType": "ترميم",
@@ -254,6 +298,10 @@ Object.assign(APP_DATA, { executionProjects: [
         "status": "ongoing",
         "statusLabel": "قيد التنفيذ",
         "location": "حلب",
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 1,
+        "actualProgress": 1,
+        "deviation": 1,
         "progress": 1,
         "requestingEntity": "قيادة الأمن الداخلي",
         "projectType": "ترميم",
@@ -270,7 +318,11 @@ Object.assign(APP_DATA, { executionProjects: [
         "status": "ongoing",
         "statusLabel": "قيد التنفيذ",
         "location": "حلب",
-        "progress": 0,
+        "phase": "تنفيذ الأنشطة",
+        "plannedProgress": 1,
+        "actualProgress": 1,
+        "deviation": 1,
+        "progress": 1,
         "requestingEntity": "قيادة الأمن الداخلي",
         "projectType": "ترميم",
         "description": "منصة ثكنة هنانو – المرحلة الثانية – قيد التنفيذ، في مرحلة استدراج العروض.",
@@ -279,36 +331,6 @@ Object.assign(APP_DATA, { executionProjects: [
         "reasons": "",
         "challenge": "",
         "images": []
-    },
-    {
-        "id": 415,
-        "name": "تأهيل مبنى قسم شرطة الشيخ مقصود",
-        "status": "ongoing",
-        "statusLabel": "قيد التنفيذ",
-        "projectType": "تأهيل",
-        "description": "تأهيل مبنى قسم شرطة الشيخ مقصود – قيد التنفيذ.",
-        "completedWork": [],
-        "remainingWork": [],
-        "images": [
-            "assets/projects/415/1.jpg",
-            "assets/projects/415/2.jpg",
-            "assets/projects/415/3.jpg"
-        ]
-    },
-    {
-        "id": 416,
-        "name": "تأهيل مركز أمن الطرق - بردة",
-        "status": "ongoing",
-        "statusLabel": "قيد التنفيذ",
-        "projectType": "تأهيل",
-        "description": "تأهيل مركز أمن الطرق - بردة – قيد التنفيذ.",
-        "completedWork": [],
-        "remainingWork": [],
-        "images": [
-            "assets/projects/416/1.jpg",
-            "assets/projects/416/2.jpg",
-            "assets/projects/416/3.jpg"
-        ]
     }
     // ,{
     //     "id": 411,

@@ -2,7 +2,7 @@
 Object.assign(APP_DATA, { projects: [
     {
         "id": 1,
-        "name": "مجمع النظارات الخارجية في ملعب الحمدانية",
+        "name": "إنشاء وتجهيز مجمع النظارات الخارجية في ملعب الحمدانية",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "ملعب الحمدانية – حلب",
@@ -38,7 +38,7 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 3,
-        "name": "مشروع تجهيز قسم الإعلام",
+        "name": "تأهيل قسم شرطة الإعلام",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "حلب",
@@ -56,7 +56,7 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 4,
-        "name": "مشروع تأهيل قسم شرطة الشعار",
+        "name": " تأهيل قسم شرطة الشعار",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "الشعار – حلب",
@@ -112,7 +112,7 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 1007,
-        "name": "صيانة وترميم نادي الشرطة في حي الجميلية",
+        "name": "تأهيل نادي الشرطة في حي الجميلية",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "حي الجميلية – حلب",
@@ -642,5 +642,19 @@ Object.assign(APP_DATA, { projects: [
         "challenge": "",
         "need": "",
         "images": []
-    }
+    },
+    {
+        "id": 1004,
+        "name": "صيانات متعددة (13 موقعاً)",
+        "status": "completed",
+        "statusLabel": "منجز",
+        "location": "حلب وريفها (13 موقعاً)",
+        "progress": 100,
+        "description": "تنفيذ أعمال صيانات متعددة في 13 موقعاً ضمن محافظة حلب وريفها.",
+        "completedWork": [],
+        "remainingWork": [],
+        "challenge": "",
+        "need": "",
+        "images": []
+    },
 ] });
