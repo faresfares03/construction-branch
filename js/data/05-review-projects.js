@@ -38,7 +38,7 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 3,
-        "name": "تأهيل قسم شرطة الإعلام",
+        "name": "تأهيل قسم  الإعلام",
         "status": "completed",
         "statusLabel": "منجز",
         "location": "حلب",
