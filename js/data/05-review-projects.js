@@ -384,7 +384,7 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 1205,
-        "name": "قسم الشعار – مرحلة ثانية تأهيل",
+        "name": "تأهيل قسم شرطة الشعار - مرحلة ثانية",
         "status": "study",
         "statusLabel": "قيد الدراسة",
         "location": "الشعار – حلب",
@@ -444,9 +444,10 @@ Object.assign(APP_DATA, { projects: [
     },
     {
         "id": 1216,
-        "name": "كتلة الإدارة في ثكنة هنانو تأهيل",
+        "name": "تأهيل كتلة الإدارة في ثكنة هنانو",
         "status": "study",
         "statusLabel": "قيد الدراسة",
+         "location": "حلب",
         "progress": 90,
         "phase": "",
         "description": "مشروع كتلة الإدارة في ثكنة هنانو – قيد الدراسة.",
