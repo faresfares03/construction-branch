@@ -326,7 +326,12 @@
                     value: totalPaused,
                     label: "المشاريع المتوقفة",
                     icon: "Ⅱ"
-                }
+                },
+                {
+                    label: "الكشوفات المالية المنجزة",
+                   value: "+175",
+                     icon: "📄" // أو يمكنك وضع رمز متناسق مع بقية الأيقونات مثل "✓"
+}
             ];
 
             statsGrid.innerHTML = stats.map(item => `
@@ -1861,7 +1866,7 @@ function renderStoppedProjects() {
 
                     <p>
                         <strong class="text-sy-deep">
-                            الأثر:
+                           
                         </strong>
 
                         ${escapeHTML(item.impact)}
@@ -1870,7 +1875,7 @@ function renderStoppedProjects() {
 
                     <p>
                         <strong class="text-sy-deep">
-                            المعالجة:
+                            
                         </strong>
 
                         ${escapeHTML(item.action)}
@@ -1977,7 +1982,7 @@ function renderRecommendations() {
                     ${escapeHTML(
                         typeof item === "string"
                             ? item
-                            : item.title || "توصية تنفيذية"
+                            : item.title || ""
                     )}
                 </h3>
 
@@ -1992,7 +1997,7 @@ function renderRecommendations() {
                 }
 
                 <div class="mt-3 text-xs text-white/40">
-                    توصية تنفيذية
+                   
                 </div>
 
             </div>
@@ -2314,9 +2319,9 @@ function renderRecommendations() {
             items: challenges.map(item => ({
                 title: item.title,
                 description:
-                    `الأثر: ${item.impact || "—"}`
+                    `: ${item.impact || "—"}`
                     +
-                    ` — المعالجة: ${item.action || "—"}`
+                    ` —  ${item.action || "—"}`
             })),
 
             empty:
@@ -2357,13 +2362,13 @@ function renderRecommendations() {
         slides.push({
             type: "recommendations",
 
-            kicker: "10 — التوصيات",
+            kicker: "10 — التحديات العملياتية",
 
-            title: "التوصيات التنفيذية",
+            title: "",
 
             subtitle:
                 recommendations.length
-                    ? `عدد التوصيات المقترحة: ${recommendations.length}.`
+                    ? `: ${recommendations.length}.`
                     : "لم تتم إضافة التوصيات بعد.",
 
             items: recommendations,

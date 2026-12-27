@@ -19,5 +19,25 @@ Object.assign(APP_DATA, { stoppedProjects: [
         "actionsTaken": "التواصل والتنسيق مع قيادة الأمن لتسليم الموقع.",
         "followUpEntity": "فرع الإنشاءات",
         "notes": ""
+    },
+    {
+        "id": 3,
+        "name": "تأهيل قسم شرطة الحمدانية",
+        "stopDate": "01/04/2026",
+        "status": "stopped",
+        "reason": "البناء موجود في حرم الطريق",
+        "actionsTaken": "التواصل والتنسيق مع مجلس المدينة",
+        "followUpEntity": "فرع الإنشاءات",
+        "notes": ""
+    },
+    {
+        "id": 4,
+        "name": "تأهيل قسم شرطة الكلاسة",
+        "stopDate": "24/11/2026",
+        "status": "stopped",
+        "reason": "مليكة المكان لوزارة الأوقاف",
+        "actionsTaken": "التواصل والتنسيق مع مديرية أوقاف حلب",
+        "followUpEntity": "فرع الإنشاءات",
+        "notes": "" 
     }
 ] });
